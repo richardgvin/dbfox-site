@@ -55,7 +55,6 @@ figcaption strong { margin-right: 12px; color: var(--ink); font-weight: 600; }
 /* A name stays on one line; the longest borrows a little of the column gap. */
 .database-strip li { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
 img.db-icon, .db-icon { display: inline-block; flex: none; width: 20px; height: 20px; object-fit: contain; }
-.db-icon-generic { color: var(--ink-muted); }
 .section { padding-block: 88px; }
 .section-heading, .feature-copy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; align-items: center; margin-bottom: 36px; }
 .feature + .feature { margin-top: 104px; }

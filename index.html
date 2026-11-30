@@ -14,7 +14,7 @@
   <meta property="og:description" content="面向开发者、DBA 与数据工程师的本地多数据库工作台，支持 PostgreSQL、MySQL、SQL Server、Snowflake、MongoDB、Redis 等 15 种数据库。统一浏览 DDL、安全执行查询、离线转换 SQL 并追踪列血缘，在执行迁移前完成只读预检。">
   <meta property="og:url" content="https://richardgvin.github.io/dbfox-site/">
   <meta property="og:image" content="https://richardgvin.github.io/dbfox-site/assets/workspace-zh.png">
-  <meta property="og:image:alt" content="dbfox 工作台界面：左侧对象树展示 PostgreSQL 示例库的表与视图，右侧编辑订单与客户关联查询，下方为分页结果表格。">
+  <meta property="og:image:alt" content="dbfox 三栏工作台界面：左侧目录栏展示 PostgreSQL 示例库的表与视图，右侧编辑订单与客户关联查询，下方为分页结果表格。">
   <link rel="icon" href="/dbfox-site/assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/dbfox-site/assets/theme.css">
   <link rel="stylesheet" href="/dbfox-site/assets/site.css">
@@ -43,18 +43,18 @@
       </div>
       <figure class="shot product-frame">
         <figcaption>在示例订单库上执行关联查询，结果逐页流式读取，不重复跑 SQL。点击可放大查看。</figcaption>
-        <a href="/dbfox-site/assets/workspace-zh-2x.png"><img src="/dbfox-site/assets/workspace-zh.png" srcset="/dbfox-site/assets/workspace-zh.png 1x, /dbfox-site/assets/workspace-zh-2x.png 2x" width="1280" height="800" fetchpriority="high" alt="dbfox 工作台界面：左侧对象树展示 PostgreSQL 示例库的表与视图，右侧编辑订单与客户关联查询，下方为分页结果表格。"><span class="visually-hidden">放大查看</span></a>
+        <a href="/dbfox-site/assets/workspace-zh-2x.png"><img src="/dbfox-site/assets/workspace-zh.png" srcset="/dbfox-site/assets/workspace-zh.png 1x, /dbfox-site/assets/workspace-zh-2x.png 2x" width="1280" height="800" fetchpriority="high" alt="dbfox 三栏工作台界面：左侧目录栏展示 PostgreSQL 示例库的表与视图，右侧编辑订单与客户关联查询，下方为分页结果表格。"><span class="visually-hidden">放大查看</span></a>
       </figure>
-      <ul class="database-strip" aria-label="15 种数据库，能力边界一目了然"><li><img class="db-icon" src="/dbfox-site/assets/db-postgres.svg" width="20" height="20" alt="">PostgreSQL</li><li><img class="db-icon" src="/dbfox-site/assets/db-mysql.svg" width="20" height="20" alt="">MySQL</li><li><img class="db-icon" src="/dbfox-site/assets/db-mariadb.svg" width="20" height="20" alt="">MariaDB</li><li><svg class="db-icon db-icon-generic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>SQL Server</li><li><img class="db-icon" src="/dbfox-site/assets/db-oracle.svg" width="20" height="20" alt="">Oracle</li><li><svg class="db-icon db-icon-generic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Snowflake</li><li><img class="db-icon" src="/dbfox-site/assets/db-redshift.svg" width="20" height="20" alt="">Amazon Redshift</li><li><img class="db-icon" src="/dbfox-site/assets/db-clickhouse.svg" width="20" height="20" alt="">ClickHouse</li><li><img class="db-icon" src="/dbfox-site/assets/db-sqlite.svg" width="20" height="20" alt="">SQLite</li><li><img class="db-icon" src="/dbfox-site/assets/db-duckdb.svg" width="20" height="20" alt="">DuckDB</li><li><img class="db-icon" src="/dbfox-site/assets/db-duckdb.svg" width="20" height="20" alt="">DuckLake</li><li><img class="db-icon" src="/dbfox-site/assets/db-db2.svg" width="20" height="20" alt="">Db2</li><li><img class="db-icon" src="/dbfox-site/assets/db-mongodb.svg" width="20" height="20" alt="">MongoDB</li><li><img class="db-icon" src="/dbfox-site/assets/db-redis.svg" width="20" height="20" alt="">Redis</li><li><img class="db-icon" src="/dbfox-site/assets/db-elasticsearch.svg" width="20" height="20" alt="">Elasticsearch</li></ul>
+      <ul class="database-strip" aria-label="15 种数据库，能力边界一目了然"><li><img class="db-icon" src="/dbfox-site/assets/db-postgres.svg" width="20" height="20" alt="">PostgreSQL</li><li><img class="db-icon" src="/dbfox-site/assets/db-mysql.svg" width="20" height="20" alt="">MySQL</li><li><img class="db-icon" src="/dbfox-site/assets/db-mariadb.svg" width="20" height="20" alt="">MariaDB</li><li><img class="db-icon" src="/dbfox-site/assets/db-sql-server.svg" width="20" height="20" alt="">SQL Server</li><li><img class="db-icon" src="/dbfox-site/assets/db-oracle.svg" width="20" height="20" alt="">Oracle</li><li><img class="db-icon" src="/dbfox-site/assets/db-snowflake.svg" width="20" height="20" alt="">Snowflake</li><li><img class="db-icon" src="/dbfox-site/assets/db-redshift.svg" width="20" height="20" alt="">Amazon Redshift</li><li><img class="db-icon" src="/dbfox-site/assets/db-clickhouse.svg" width="20" height="20" alt="">ClickHouse</li><li><img class="db-icon" src="/dbfox-site/assets/db-sqlite.svg" width="20" height="20" alt="">SQLite</li><li><img class="db-icon" src="/dbfox-site/assets/db-duckdb.svg" width="20" height="20" alt="">DuckDB</li><li><img class="db-icon" src="/dbfox-site/assets/db-ducklake.svg" width="20" height="20" alt="">DuckLake</li><li><img class="db-icon" src="/dbfox-site/assets/db-db2.svg" width="20" height="20" alt="">Db2</li><li><img class="db-icon" src="/dbfox-site/assets/db-mongodb.svg" width="20" height="20" alt="">MongoDB</li><li><img class="db-icon" src="/dbfox-site/assets/db-redis.svg" width="20" height="20" alt="">Redis</li><li><img class="db-icon" src="/dbfox-site/assets/db-elasticsearch.svg" width="20" height="20" alt="">Elasticsearch</li></ul>
     </section>
 
     <section id="features" class="section wrap" aria-labelledby="features-title">
       <div class="section-heading"><h2 id="features-title">面对多种数据库，每一步都有据可依。</h2><p>专为同时维护多套数据库的开发者、DBA 和数据工程师打造。下面三项能力既可单独使用，也能串成一条完整的跨库工作流：先摸清表结构，再消化方言差异，最后带着清晰计划执行迁移。</p></div>
       <article class="feature">
-        <div class="feature-copy"><h3>结构与查询，一屏看清。</h3><div><p>所有连接、数据库、模式与对象收拢在同一棵对象树中。点选表即可查看 DDL 与约束，旁开标签页即可编写 SQL——编辑器基于已加载元数据提供补全、离线语法诊断与重命名，大结果集逐页增量读取，减少误操作与来回切换。</p><ul class="feature-list"><li>支持 12 种 SQL 数据库的表/视图 DDL 查看，以及 MongoDB、Redis、Elasticsearch 专用目录浏览</li><li>单条查询按页增量读取，翻页与导出 CSV 直接复用缓存结果，不再重复执行 SQL</li><li>编写阶段即提示语法问题；执行 DELETE、无 WHERE 的 UPDATE 或改列类型等高风险语句前强制确认</li></ul></div></div>
+        <div class="feature-copy"><h3>结构与查询，一屏看清。</h3><div><p>所有连接、已保存查询、数据库与对象收拢在同一目录栏中。点击任意表即可在对象标签中编辑数据行、调整结构或查看 DDL，旁开查询标签即可编写 SQL——提供基于元数据的补全、离线语法诊断、符号重命名、伴随栏（值详情/列血缘）与底部 SQL 日志。</p><ul class="feature-list"><li>支持 12 种 SQL 数据库的目录浏览、表结构/行编辑与 DDL 查看，并提供 MongoDB、Redis、Elasticsearch 原生工作台</li><li>单条查询按页增量读取，翻页与导出 CSV 直接复用缓存结果，不再重复执行 SQL</li><li>编写阶段即提示语法问题；结构变更、表复制及 DELETE、无 WHERE 的 UPDATE 等高风险写入均先预览 SQL 并经服务端强制确认</li></ul></div></div>
         <figure class="shot detail-frame">
-          <figcaption>点击左侧对象树中的表，DDL 与索引定义即在右侧标签页展开。</figcaption>
-          <a href="/dbfox-site/assets/ddl-zh-2x.png"><img src="/dbfox-site/assets/ddl-zh.png" srcset="/dbfox-site/assets/ddl-zh.png 1x, /dbfox-site/assets/ddl-zh-2x.png 2x" width="1280" height="520" loading="lazy" alt="对象树选中 orders 表，右侧标签页完整呈现其 CREATE TABLE 语句与索引定义。"><span class="visually-hidden">放大查看</span></a>
+          <figcaption>点击左侧目录栏中的表即可打开对象标签，在一处切换查看数据、结构或 DDL 与索引定义。</figcaption>
+          <a href="/dbfox-site/assets/ddl-zh-2x.png"><img src="/dbfox-site/assets/ddl-zh.png" srcset="/dbfox-site/assets/ddl-zh.png 1x, /dbfox-site/assets/ddl-zh-2x.png 2x" width="1280" height="640" loading="lazy" alt="目录栏选中 orders 表，右侧对象标签切至 DDL 视图，完整呈现其 CREATE TABLE 语句与索引定义。"><span class="visually-hidden">放大查看</span></a>
         </figure>
       </article>
       <article class="feature">
@@ -62,15 +62,15 @@
         <div class="flow" data-label="SQL 转换与分析三步演示" data-pause="暂停自动播放" data-play="继续自动播放">
           <div class="flow-frame" id="convert-input" data-step="贴入 SQL"><figure class="shot">
             <figcaption><strong>贴入 SQL</strong>选定源方言与目标方言，贴入一段 MySQL 查询即可开始，全程不触碰数据库。</figcaption>
-            <a href="/dbfox-site/assets/convert-input-zh-2x.png"><img src="/dbfox-site/assets/convert-input-zh.png" srcset="/dbfox-site/assets/convert-input-zh.png 1x, /dbfox-site/assets/convert-input-zh-2x.png 2x" width="1120" height="702" loading="lazy" alt="贴入 SQL"><span class="visually-hidden">放大查看</span></a>
+            <a href="/dbfox-site/assets/convert-input-zh-2x.png"><img src="/dbfox-site/assets/convert-input-zh.png" srcset="/dbfox-site/assets/convert-input-zh.png 1x, /dbfox-site/assets/convert-input-zh-2x.png 2x" width="1280" height="860" loading="lazy" alt="贴入 SQL"><span class="visually-hidden">放大查看</span></a>
           </figure></div>
           <div class="flow-frame" id="convert-diff" data-step="转换与对比"><figure class="shot">
-            <figcaption><strong>转换与对比</strong>转换结果与原 SQL 并排呈现：DATE_FORMAT 转为 TO_CHAR，IFNULL 转为 COALESCE，反引号自动改为双引号。</figcaption>
-            <a href="/dbfox-site/assets/convert-diff-zh-2x.png"><img src="/dbfox-site/assets/convert-diff-zh.png" srcset="/dbfox-site/assets/convert-diff-zh.png 1x, /dbfox-site/assets/convert-diff-zh-2x.png 2x" width="1120" height="928" loading="lazy" alt="转换与对比"><span class="visually-hidden">放大查看</span></a>
+            <figcaption><strong>转换与对比</strong>切换“差异对比”即可并排对照每一处改写：DATE_FORMAT 转为 TO_CHAR，IFNULL 转为 COALESCE，反引号自动改为双引号。</figcaption>
+            <a href="/dbfox-site/assets/convert-diff-zh-2x.png"><img src="/dbfox-site/assets/convert-diff-zh.png" srcset="/dbfox-site/assets/convert-diff-zh.png 1x, /dbfox-site/assets/convert-diff-zh-2x.png 2x" width="1280" height="860" loading="lazy" alt="转换与对比"><span class="visually-hidden">放大查看</span></a>
           </figure></div>
           <div class="flow-frame" id="convert-lineage" data-step="追踪列血缘"><figure class="shot">
-            <figcaption><strong>追踪列血缘</strong>清晰列出每个输出列的来源：revenue 来自 orders.total，month 来自 orders.placed_at。</figcaption>
-            <a href="/dbfox-site/assets/convert-lineage-zh-2x.png"><img src="/dbfox-site/assets/convert-lineage-zh.png" srcset="/dbfox-site/assets/convert-lineage-zh.png 1x, /dbfox-site/assets/convert-lineage-zh-2x.png 2x" width="1120" height="928" loading="lazy" alt="追踪列血缘"><span class="visually-hidden">放大查看</span></a>
+            <figcaption><strong>追踪列血缘</strong>点击“查看列血缘”在右侧伴随栏逐列追溯来源：revenue 来自 orders.total，month 来自 orders.placed_at。</figcaption>
+            <a href="/dbfox-site/assets/convert-lineage-zh-2x.png"><img src="/dbfox-site/assets/convert-lineage-zh.png" srcset="/dbfox-site/assets/convert-lineage-zh.png 1x, /dbfox-site/assets/convert-lineage-zh-2x.png 2x" width="1280" height="860" loading="lazy" alt="追踪列血缘"><span class="visually-hidden">放大查看</span></a>
           </figure></div>
         </div>
       </article>
@@ -79,19 +79,19 @@
         <div class="flow" data-label="数据库迁移四步演示" data-pause="暂停自动播放" data-play="继续自动播放">
           <div class="flow-frame" id="migrate-databases" data-step="选定源与目标"><figure class="shot">
             <figcaption><strong>选定源与目标</strong>指定本次迁移路径：从 PostgreSQL 的 storefront 迁往 MySQL 的 storefront_mysql。</figcaption>
-            <a href="/dbfox-site/assets/migrate-databases-zh-2x.png"><img src="/dbfox-site/assets/migrate-databases-zh.png" srcset="/dbfox-site/assets/migrate-databases-zh.png 1x, /dbfox-site/assets/migrate-databases-zh-2x.png 2x" width="1120" height="560" loading="lazy" alt="选定源与目标"><span class="visually-hidden">放大查看</span></a>
+            <a href="/dbfox-site/assets/migrate-databases-zh-2x.png"><img src="/dbfox-site/assets/migrate-databases-zh.png" srcset="/dbfox-site/assets/migrate-databases-zh.png 1x, /dbfox-site/assets/migrate-databases-zh-2x.png 2x" width="1280" height="900" loading="lazy" alt="选定源与目标"><span class="visually-hidden">放大查看</span></a>
           </figure></div>
           <div class="flow-frame" id="migrate-tables" data-step="勾选迁移表"><figure class="shot">
             <figcaption><strong>勾选迁移表</strong>自动列出源库中的 4 张表及当前行数，按需勾选本次要迁移的表。</figcaption>
-            <a href="/dbfox-site/assets/migrate-tables-zh-2x.png"><img src="/dbfox-site/assets/migrate-tables-zh.png" srcset="/dbfox-site/assets/migrate-tables-zh.png 1x, /dbfox-site/assets/migrate-tables-zh-2x.png 2x" width="1120" height="586" loading="lazy" alt="勾选迁移表"><span class="visually-hidden">放大查看</span></a>
+            <a href="/dbfox-site/assets/migrate-tables-zh-2x.png"><img src="/dbfox-site/assets/migrate-tables-zh.png" srcset="/dbfox-site/assets/migrate-tables-zh.png 1x, /dbfox-site/assets/migrate-tables-zh-2x.png 2x" width="1280" height="900" loading="lazy" alt="勾选迁移表"><span class="visually-hidden">放大查看</span></a>
           </figure></div>
           <div class="flow-frame" id="migrate-plan" data-step="审阅预检计划"><figure class="shot">
             <figcaption><strong>审阅预检计划</strong>逐表、逐列查看映射分级：jsonb 映射为 JSON（L2 有损），无等价实现的 CHECK 约束标为 L3 不可映射。</figcaption>
-            <a href="/dbfox-site/assets/migrate-plan-zh-2x.png"><img src="/dbfox-site/assets/migrate-plan-zh.png" srcset="/dbfox-site/assets/migrate-plan-zh.png 1x, /dbfox-site/assets/migrate-plan-zh-2x.png 2x" width="1120" height="888" loading="lazy" alt="审阅预检计划"><span class="visually-hidden">放大查看</span></a>
+            <a href="/dbfox-site/assets/migrate-plan-zh-2x.png"><img src="/dbfox-site/assets/migrate-plan-zh.png" srcset="/dbfox-site/assets/migrate-plan-zh.png 1x, /dbfox-site/assets/migrate-plan-zh-2x.png 2x" width="1280" height="900" loading="lazy" alt="审阅预检计划"><span class="visually-hidden">放大查看</span></a>
           </figure></div>
           <div class="flow-frame" id="migrate-result" data-step="核对执行报告"><figure class="shot">
             <figcaption><strong>核对执行报告</strong>4 张表全部迁移完成，目标行数逐表校验一致；已按策略跳过 3 项无等价写法的 CHECK 约束，并逐条记录在报告中。</figcaption>
-            <a href="/dbfox-site/assets/migrate-result-zh-2x.png"><img src="/dbfox-site/assets/migrate-result-zh.png" srcset="/dbfox-site/assets/migrate-result-zh.png 1x, /dbfox-site/assets/migrate-result-zh-2x.png 2x" width="1120" height="626" loading="lazy" alt="核对执行报告"><span class="visually-hidden">放大查看</span></a>
+            <a href="/dbfox-site/assets/migrate-result-zh-2x.png"><img src="/dbfox-site/assets/migrate-result-zh.png" srcset="/dbfox-site/assets/migrate-result-zh.png 1x, /dbfox-site/assets/migrate-result-zh-2x.png 2x" width="1280" height="900" loading="lazy" alt="核对执行报告"><span class="visually-hidden">放大查看</span></a>
           </figure></div>
         </div>
       </article>
@@ -105,18 +105,18 @@
             <tr><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-postgres.svg" width="20" height="20" alt="">PostgreSQL</th><td>支持</td><td>支持</td><td>支持</td><td>支持</td></tr>
             <tr><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-mysql.svg" width="20" height="20" alt="">MySQL</th><td>支持</td><td>支持</td><td>支持</td><td>支持</td></tr>
             <tr><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-mariadb.svg" width="20" height="20" alt="">MariaDB</th><td>支持</td><td>支持</td><td>支持</td><td>支持</td></tr>
-            <tr><th scope="row"><svg class="db-icon db-icon-generic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>SQL Server</th><td>支持</td><td>支持</td><td>支持</td><td>支持</td></tr>
+            <tr><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-sql-server.svg" width="20" height="20" alt="">SQL Server</th><td>支持</td><td>支持</td><td>支持</td><td>支持</td></tr>
             <tr><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-duckdb.svg" width="20" height="20" alt="">DuckDB</th><td>支持</td><td>支持</td><td>支持</td><td>支持</td></tr>
             <tr><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-redshift.svg" width="20" height="20" alt="">Amazon Redshift</th><td>支持</td><td>支持</td><td>支持</td><td>支持</td></tr>
             <tr><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-clickhouse.svg" width="20" height="20" alt="">ClickHouse</th><td>支持</td><td>支持</td><td>支持</td><td>支持</td></tr>
             <tr><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-sqlite.svg" width="20" height="20" alt="">SQLite</th><td>支持</td><td>支持</td><td>支持</td><td class="muted">暂不支持</td></tr>
-            <tr><th scope="row"><svg class="db-icon db-icon-generic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Snowflake</th><td>支持</td><td>支持</td><td>支持</td><td class="muted">暂不支持</td></tr>
+            <tr><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-snowflake.svg" width="20" height="20" alt="">Snowflake</th><td>支持</td><td>支持</td><td>支持</td><td class="muted">暂不支持</td></tr>
             <tr><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-oracle.svg" width="20" height="20" alt="">Oracle</th><td>支持</td><td>支持</td><td>支持</td><td class="muted">暂不支持</td></tr>
-            <tr><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-duckdb.svg" width="20" height="20" alt="">DuckLake</th><td>支持</td><td>支持</td><td class="muted">暂不支持</td><td class="muted">暂不支持</td></tr>
+            <tr><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-ducklake.svg" width="20" height="20" alt="">DuckLake</th><td>支持</td><td>支持</td><td class="muted">暂不支持</td><td class="muted">暂不支持</td></tr>
             <tr><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-db2.svg" width="20" height="20" alt="">Db2</th><td>支持</td><td>支持</td><td class="muted">暂不支持</td><td class="muted">暂不支持</td></tr>
-            <tr><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-elasticsearch.svg" width="20" height="20" alt="">Elasticsearch</th><td>仅浏览</td><td>只读</td><td class="muted">暂不支持</td><td class="muted">暂不支持</td></tr>
-            <tr><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-mongodb.svg" width="20" height="20" alt="">MongoDB</th><td>仅浏览</td><td>原生命令</td><td class="muted">暂不支持</td><td class="muted">暂不支持</td></tr>
-            <tr><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-redis.svg" width="20" height="20" alt="">Redis</th><td>仅浏览</td><td>原生命令</td><td class="muted">暂不支持</td><td class="muted">暂不支持</td></tr>
+            <tr><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-elasticsearch.svg" width="20" height="20" alt="">Elasticsearch</th><td>仅浏览</td><td>只读 SQL / 原生工作台</td><td class="muted">暂不支持</td><td class="muted">暂不支持</td></tr>
+            <tr><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-mongodb.svg" width="20" height="20" alt="">MongoDB</th><td>仅浏览</td><td>原生工作台 / 命令</td><td class="muted">暂不支持</td><td class="muted">暂不支持</td></tr>
+            <tr><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-redis.svg" width="20" height="20" alt="">Redis</th><td>仅浏览</td><td>原生工作台 / 命令</td><td class="muted">暂不支持</td><td class="muted">暂不支持</td></tr>
           </tbody>
         </table>
       </div>
@@ -125,23 +125,23 @@
 
     <section id="mcp" class="section wrap mcp-section" aria-labelledby="mcp-title">
       <div><h2 id="mcp-title">把上下文交给 AI，把写入权留给自己。</h2><p>将支持 MCP 的 AI 助手接入 dbfox，它即可复用你本机已保存的连接来读结构、做只读查询、校验或转换 SQL，并起草迁移计划。数据库凭据始终留在本地，写入与迁移执行不在工具清单中，最终操作依然由你在工作台确认。</p><a class="text-link" href="https://github.com/richardgvin/dbfox/blob/main/docs/mcp.md">查看 MCP 配置说明</a></div>
-      <div class="mcp-panel"><div class="panel-heading"><strong>MCP</strong><span class="badge">15 个只读工具</span></div><ul><li>探索库表结构与 DDL<code>list_tables · get_ddl · get_table_info</code></li><li>只读查询、校验与 SQL 分析<code>query · transpile_sql · analyze_sql</code></li><li>对比结构并起草迁移计划<code>schema_diff · plan_migration</code></li></ul><p class="fine">MCP 为独立程序包，需在 AI 客户端中单独配置，并支持按连接关闭 AI 访问权限。它不暴露任何写入或迁移执行接口；生产环境仍请配合只读数据库账号做好权限隔离。</p></div>
+      <div class="mcp-panel"><div class="panel-heading"><strong>MCP</strong><span class="badge">15 个只读工具</span></div><ul><li>探索库表结构与 DDL<code>list_tables · get_ddl · get_table_info</code></li><li>只读查询、校验与 SQL 分析<code>query · transpile_sql · analyze_sql</code></li><li>对比结构并起草迁移计划<code>schema_diff · plan_migration</code></li></ul><p class="fine">MCP 为独立程序包，需在 AI 客户端中单独配置；可在连接表单中按连接设置 MCP 访问权限以向 AI 隐藏敏感库。它不暴露任何写入或迁移执行接口；生产环境仍请配合只读数据库账号做好权限隔离。</p></div>
     </section>
 
     <section id="install" class="section install-section" aria-labelledby="install-title"><div class="wrap">
       <h2 id="install-title">获取 dbfox</h2><p class="install-intro">在 Windows 桌面直接安装客户端；希望通过浏览器或 Linux 使用，可选择独立运行包或 Docker Compose 配置包；需要接入 AI 助手时，单独下载 MCP 服务包。</p>
-      <p class="release-status">版本 0.2.1</p><div class="download-list"><article class="download-row"><div><h3>Windows 桌面安装包</h3><p>Windows x64 · 25.9 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.1/dbfox-0.2.1-windows-x86_64.msi" aria-label="下载 Windows 桌面安装包">下载</a></article><article class="download-row"><div><h3>独立运行包（服务端 + Web 工作台）</h3><p>Windows x64 · 43.3 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.1/dbfox-0.2.1-windows-x86_64-standalone.zip" aria-label="下载 独立运行包（服务端 + Web 工作台）">下载</a></article><article class="download-row"><div><h3>独立 MCP 服务包</h3><p>Windows x64 · 21.0 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.1/dbfox-0.2.1-windows-x86_64-mcp.zip" aria-label="下载 独立 MCP 服务包">下载</a></article><article class="download-row"><div><h3>Docker Compose 配置包</h3><p>Linux amd64 · 0.1 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.1/dbfox-0.2.1-compose.zip" aria-label="下载 Docker Compose 配置包">下载</a></article></div><div class="download-links"><a href="https://github.com/richardgvin/dbfox/releases/tag/v0.2.1">更新说明</a><a href="https://github.com/richardgvin/dbfox/releases">历史版本</a><a href="https://github.com/richardgvin/dbfox/blob/main/docs/installation.md">安装帮助</a></div>
+      <p class="release-status">版本 0.2.2</p><div class="download-list"><article class="download-row"><div><h3>Windows 桌面安装包</h3><p>Windows x64 · 27.6 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.2/dbfox-0.2.2-windows-x86_64.msi" aria-label="下载 Windows 桌面安装包">下载</a></article><article class="download-row"><div><h3>独立运行包（服务端 + Web 工作台）</h3><p>Windows x64 · 46.7 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.2/dbfox-0.2.2-windows-x86_64-standalone.zip" aria-label="下载 独立运行包（服务端 + Web 工作台）">下载</a></article><article class="download-row"><div><h3>独立 MCP 服务包</h3><p>Windows x64 · 21.4 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.2/dbfox-0.2.2-windows-x86_64-mcp.zip" aria-label="下载 独立 MCP 服务包">下载</a></article><article class="download-row"><div><h3>Docker Compose 配置包</h3><p>Linux amd64 · 0.1 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.2/dbfox-0.2.2-compose.zip" aria-label="下载 Docker Compose 配置包">下载</a></article></div><div class="download-links"><a href="https://github.com/richardgvin/dbfox/releases/tag/v0.2.2">更新说明</a><a href="https://github.com/richardgvin/dbfox/releases">历史版本</a><a href="https://github.com/richardgvin/dbfox/blob/main/docs/installation.md">安装帮助</a></div>
       <h3 class="start-title">安装后，三步即可上手</h3>
       <ol class="start-steps">
         <li><strong>建立首个连接</strong><p>点击“新建连接”选择数据库类型，或直接粘贴连接串与连接信息，表单会自动拆解主机、端口和库名。初次试用建议从只读账号开始。</p></li>
-        <li><strong>浏览结构与数据</strong><p>展开左侧对象树，点击任意表即可查看 DDL 与索引；通过右键菜单选择“预览数据（LIMIT 100）”快速抽查内容。</p></li>
-        <li><strong>不连库也能试用</strong><p>直接打开顶栏的“SQL 转换”，贴入任意 SQL 并选择源/目标方言，立刻体验离线方言改写、代码对比与列血缘分析。</p></li>
+        <li><strong>浏览结构与数据</strong><p>展开左侧目录栏，点击任意表打开对象标签，可一键切换数据、结构与 DDL，也可从对象菜单发起查询预览。</p></li>
+        <li><strong>不连库也能试用</strong><p>从工作台标签栏打开“工具 → SQL 转换”（或按 Ctrl+K），无需连接数据库，贴入 SQL 即可离线改写方言、查看差异对比与列血缘。</p></li>
       </ol>
     </div></section>
 
     <section class="section wrap faq" aria-labelledby="faq-title"><div><h2 id="faq-title">开始前，常见问题速览</h2></div><div class="faq-list">
       <details><summary>使用 dbfox 需要注册云账号吗？</summary><p>不需要。dbfox 完全运行在你的本机，直接使用你的数据库凭据直连目标实例，不经过第三方云端中转。连接档案保存在本地数据目录，密码经加密存储（密钥位于同目录，请像保管凭据一样妥善保护）。如接入外部 AI 助手，其账号与数据隐私策略由对应服务商决定。</p></details>
-      <details><summary>15 种数据库都支持执行查询吗？</summary><p>支持方式按引擎类型区分：12 种 SQL 数据库（PostgreSQL、MySQL、MariaDB、SQL Server、SQLite、Snowflake、DuckDB、DuckLake、Oracle、Db2、Redshift、ClickHouse）支持执行 SQL；Elasticsearch 支持只读 SQL 及 _search/_count/GET 检索请求；MongoDB 与 Redis 支持执行原生命令（包含当前账号权限允许的写操作）。请注意，中途取消查询无法回滚已经提交的语句。</p></details>
+      <details><summary>15 种数据库都支持执行查询吗？</summary><p>PostgreSQL、MySQL、MariaDB、SQL Server、SQLite、Snowflake、DuckDB、DuckLake、Oracle、Db2、Redshift 和 ClickHouse 支持 SQL 与数据/结构编辑。Elasticsearch 支持只读 SQL、搜索，以及在工作台中管理索引和文档。MongoDB 和 Redis 提供原生工作台，并支持执行账号权限范围内的原生命令。取消正在运行的查询时，已提交的更改会保留。</p></details>
       <details><summary>数据库迁移能否保证两端完全一致？</summary><p>不能做出绝对一致的承诺。不同数据库在数据类型与约束语义上存在天然差异，且视图、外键、触发器等对象目前不在迁移范围内。迁移属于一次性结构与数据拷贝（不提供实时 CDC 或零停机切换），建议先仔细审阅预检映射与警告，在非生产环境验证后再核对执行报告。</p></details>
       <details><summary>AI 助手会通过 MCP 修改或删除我的数据吗？</summary><p>不会。dbfox MCP 的 15 个工具全部限定为只读探索、只读查询、SQL 校验/分析与迁移规划，不包含任何写操作或迁移执行工具；只读查询会经过语法层只读校验并在只读事务中回滚执行（当前支持 PostgreSQL、MySQL、MariaDB、SQL Server 与 SQLite，暂不支持 Snowflake 和 Elasticsearch）。你也可以按连接关闭 AI 访问，并务必配合只读数据库账号守住权限边界。</p></details>
       <details><summary>是否支持 macOS 和 Linux？</summary><p>桌面端安装程序目前仅提供 Windows x64 版本。Linux 用户可通过 Docker Compose 配置包（linux/amd64 镜像）启动同一套完整工作台，在桌面浏览器中使用。目前暂无 macOS 或 Linux 桌面安装包。</p></details>

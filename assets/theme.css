@@ -1,19 +1,25 @@
-/* Authoritative palette, shared by the app and docs/ui-color-preview.html. */
-:root {
+/* Authoritative palette, shared by the app and docs/ui-color-preview.html.
+   Matte paper-and-ink hierarchy: 1px crisp rules, zero frosted glass or decorative gradients.
+   Four WCAG-verified states across two families (warm default + cool optional) and light/dark modes. */
+
+:root,
+:root[data-palette="warm"][data-theme="light"] {
   color-scheme: light;
-  --paper: #e7e9e3;
-  --surface: #f4f5f1;
+  --paper: #eceae4;
+  --surface: #f7f6f2;
   --raised: #ffffff;
-  --ink: #1f231b;
-  --ink-muted: #5f6556;
-  --ink-faint: #636a59;
-  --rule: #d0d4c8;
-  --control-border: #7b806f;
-  --rule-soft: #e3e6dc;
+  --ink: #1f1e1b;
+  --ink-muted: #5e5c56;
+  --ink-faint: #65635d;
+  --rule: #d6d3cb;
+  --control-border: #7e7b73;
+  --rule-soft: #e7e5de;
   --accent: #8a5310;
   --accent-hover: #6f410b;
+  --accent-ink: #ffffff;
   --accent-soft: #efe3cd;
   --accent-border: #decba9;
+  --ember: #b84a24;
   --terracotta: #c67b5c;
   --sand: #d4c4a8;
   --ok: #526f36;
@@ -33,11 +39,149 @@
   --sql-keyword: #7a5c9e;
   --sql-type: #3f6b7a;
   --sql-string: #5f7f3f;
-  --sql-comment: #69705f;
+  --sql-comment: #6b6962;
   --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
   --sans: -apple-system, 'Segoe UI', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
-  --shadow: 0 1px 2px rgb(31 35 27 / 6%);
+  --shadow: 0 1px 2px rgb(31 30 27 / 6%);
+  --shadow-float: 0 12px 32px -8px rgb(31 30 27 / 18%), 0 2px 6px rgb(31 30 27 / 8%);
+  --scrim: rgb(27 25 22 / 28%);
+  --icon-plate: #e6ebe8;
+  --swatch-warm-light: #8a5310;
+  --swatch-warm-dark: #df9448;
+  --swatch-cool-light: #1c644f;
+  --swatch-cool-dark: #53ae91;
   --site-reading-light:
     radial-gradient(ellipse 90% 640px at 24% 220px, var(--raised) 12%, transparent 78%),
     linear-gradient(var(--paper), var(--surface));
+}
+
+/* Warm Night: Roasted Umber (焙茶乌木) */
+:root[data-palette="warm"][data-theme="dark"],
+:root:not([data-palette])[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #131210;
+  --surface: #191714;
+  --raised: #1f1d19;
+  --ink: #ebe6dc;
+  --ink-muted: #b5ae9f;
+  --ink-faint: #9a9385;
+  --rule: #332f28;
+  --control-border: #888072;
+  --rule-soft: #28241e;
+  --accent: #df9448;
+  --accent-hover: #eba65e;
+  --accent-ink: #19120a;
+  --accent-soft: #312416;
+  --accent-border: #5c4225;
+  --ember: #eb7f49;
+  --terracotta: #d48466;
+  --sand: #6b5d49;
+  --ok: #8cc466;
+  --ok-soft: #1e2917;
+  --ok-border: #384d2a;
+  --warning: #e3a646;
+  --warning-soft: #2d2313;
+  --warning-border: #574324;
+  --danger: #eb7b6b;
+  --danger-soft: #321c19;
+  --danger-border: #5c322c;
+  --info: #7db2c7;
+  --info-soft: #182429;
+  --info-border: #2d454f;
+  --table: #7db2c7;
+  --view: #bfa3e6;
+  --sql-keyword: #bfa3e6;
+  --sql-type: #7db2c7;
+  --sql-string: #9acc73;
+  --sql-comment: #9a9385;
+  --shadow: 0 1px 2px rgb(0 0 0 / 32%);
+  --shadow-float: 0 16px 40px -10px rgb(0 0 0 / 62%), 0 0 0 1px rgb(235 226 210 / 8%);
+  --scrim: rgb(0 0 0 / 48%);
+}
+
+/* Cool Day: Jade Paper & Mineral Pine (润玉松烟青) */
+:root[data-palette="cool"][data-theme="light"],
+:root[data-palette="cool"]:not([data-theme]) {
+  color-scheme: light;
+  --paper: #e5ebe7;
+  --surface: #f0f4f1;
+  --raised: #fafbf9;
+  --ink: #16241e;
+  --ink-muted: #495b52;
+  --ink-faint: #5c6a63;
+  --rule: #c6d0ca;
+  --control-border: #73817a;
+  --rule-soft: #dce3de;
+  --accent: #1c644f;
+  --accent-hover: #154f3e;
+  --accent-ink: #ffffff;
+  --accent-soft: #e2ede8;
+  --accent-border: #b5d0c4;
+  --ember: #c24b1f;
+  --terracotta: #c46d4e;
+  --sand: #bfd0c7;
+  --ok: #3e792e;
+  --ok-soft: #ebf3e6;
+  --ok-border: #bcd3ad;
+  --warning: #8a5a00;
+  --warning-soft: #f8f0dd;
+  --warning-border: #e0c68e;
+  --danger: #b03a2e;
+  --danger-soft: #f8ebe8;
+  --danger-border: #e5c2bb;
+  --info: #3a5f8a;
+  --info-soft: #e8eef5;
+  --info-border: #b6c8dc;
+  --table: #3a5f8a;
+  --view: #76569c;
+  --sql-keyword: #1f6a55;
+  --sql-type: #3a5f8a;
+  --sql-string: #567221;
+  --sql-comment: #627069;
+  --shadow: 0 1px 2px rgb(22 36 30 / 6%);
+  --shadow-float: 0 12px 32px -8px rgb(22 36 30 / 18%), 0 2px 6px rgb(22 36 30 / 7%);
+  --scrim: rgb(14 24 20 / 26%);
+}
+
+/* Cool Night: Pine Ink & Soft Jade (松影墨) */
+:root[data-palette="cool"][data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0d1210;
+  --surface: #141c18;
+  --raised: #18211d;
+  --ink: #e4ede8;
+  --ink-muted: #a7bab1;
+  --ink-faint: #8fa098;
+  --rule: #2b3933;
+  --control-border: #7c9086;
+  --rule-soft: #222e29;
+  --accent: #53ae91;
+  --accent-hover: #6cc2a4;
+  --accent-ink: #06130e;
+  --accent-soft: #1b352c;
+  --accent-border: #2d5c4b;
+  --ember: #ef7b40;
+  --terracotta: #d9825f;
+  --sand: #394d44;
+  --ok: #8cc46a;
+  --ok-soft: #1c2a17;
+  --ok-border: #33492a;
+  --warning: #e0a84c;
+  --warning-soft: #2c2414;
+  --warning-border: #55442a;
+  --danger: #eb7c71;
+  --danger-soft: #331c19;
+  --danger-border: #5a302a;
+  --info: #7fa6d6;
+  --info-soft: #18222e;
+  --info-border: #2c3f55;
+  --table: #7fa6d6;
+  --view: #b79ce0;
+  --sql-keyword: #5ec9a4;
+  --sql-type: #7fb3cf;
+  --sql-string: #a3c77a;
+  --sql-comment: #8fa098;
+  --shadow: 0 1px 2px rgb(0 0 0 / 36%);
+  --shadow-float: 0 16px 40px -10px rgb(0 0 0 / 65%), 0 0 0 1px rgb(214 238 226 / 8%);
+  --scrim: rgb(0 0 0 / 50%);
 }
