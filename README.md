@@ -1,4 +1,4 @@
-# dbfox
+# DBFox
 
 A local workspace for SQL and database migrations.
 
