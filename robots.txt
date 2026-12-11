@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://richardgvin.github.io/dbfox-site/sitemap.xml

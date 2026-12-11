@@ -152,3 +152,104 @@ for (const flow of document.querySelectorAll('.flow')) {
   setAuto(!stillMotion);
   new IntersectionObserver(([entry]) => flow.classList.toggle('is-visible', entry.isIntersecting), { threshold: 0.4 }).observe(flow);
 }
+
+const dbTools = document.querySelector('.db-tools');
+if (dbTools) {
+  const rows = [...document.querySelectorAll('#databases tbody tr[data-engine]')];
+  const sourceSelect = document.getElementById('db-source');
+  const targetSelect = document.getElementById('db-target');
+  const swapButton = document.getElementById('db-swap');
+  const pairOutput = document.getElementById('db-pair-output');
+  const searchInput = document.getElementById('db-search');
+  const filterButtons = [...dbTools.querySelectorAll('[data-filter]')];
+  const emptyState = document.getElementById('db-empty');
+
+  const engines = rows.map((row) => {
+    const cells = row.querySelectorAll('td');
+    return {
+      id: row.dataset.engine,
+      caps: new Set((row.dataset.caps || '').split(/\s+/).filter(Boolean)),
+      name: row.querySelector('th').textContent.trim(),
+      ddl: cells[0]?.textContent.trim() === '✓' ? dbTools.dataset.yes : (cells[0]?.textContent.trim() || dbTools.dataset.no),
+      query: cells[1]?.textContent.trim() === '✓' ? dbTools.dataset.yes : (cells[1]?.textContent.trim() || dbTools.dataset.no),
+      row,
+    };
+  });
+  const byId = new Map(engines.map((engine) => [engine.id, engine]));
+
+  function populateSelect(select, defaultId) {
+    const current = select.value || defaultId;
+    select.replaceChildren(...engines.map((engine) => new Option(engine.name, engine.id, false, engine.id === current)));
+  }
+  populateSelect(sourceSelect, 'postgres');
+  populateSelect(targetSelect, 'mysql');
+
+  function formatTemplate(template, values) {
+    return template.replace(/%\{([a-z]+)\}/g, (_, key) => values[key] ?? '');
+  }
+
+  function updatePair() {
+    const source = byId.get(sourceSelect.value);
+    const target = byId.get(targetSelect.value);
+    if (!source || !target) return;
+    const yes = dbTools.dataset.yes;
+    const no = dbTools.dataset.no;
+    for (const engine of engines) {
+      engine.row.classList.toggle('is-endpoint', engine.id === source.id || engine.id === target.id);
+    }
+    if (source.id === target.id) {
+      pairOutput.textContent = formatTemplate(dbTools.dataset.same, {
+        source: source.name,
+        ddl: source.ddl,
+        query: source.query,
+        convert: source.caps.has('convert') ? yes : no,
+      });
+      return;
+    }
+    const ddl = source.ddl === target.ddl ? source.ddl : `${source.ddl} / ${target.ddl}`;
+    const query = source.query === target.query ? source.query : `${source.query} / ${target.query}`;
+    const convert = source.caps.has('convert') && target.caps.has('convert') ? yes : no;
+    const migrate = source.caps.has('migrate') && target.caps.has('migrate') ? yes : no;
+    pairOutput.textContent = formatTemplate(dbTools.dataset.pair, {
+      source: source.name,
+      target: target.name,
+      ddl,
+      query,
+      convert,
+      migrate,
+    });
+  }
+
+  let activeFilter = 'all';
+  function applyFilters() {
+    const query = searchInput.value.trim().toLowerCase();
+    let visibleCount = 0;
+    for (const engine of engines) {
+      const matchesFilter = activeFilter === 'all' || engine.caps.has(activeFilter);
+      const matchesQuery = !query || engine.name.toLowerCase().includes(query) || engine.id.includes(query);
+      const visible = matchesFilter && matchesQuery;
+      engine.row.hidden = !visible;
+      if (visible) visibleCount += 1;
+    }
+    emptyState.hidden = visibleCount > 0;
+  }
+
+  sourceSelect.addEventListener('change', updatePair);
+  targetSelect.addEventListener('change', updatePair);
+  swapButton.addEventListener('click', () => {
+    const previous = sourceSelect.value;
+    sourceSelect.value = targetSelect.value;
+    targetSelect.value = previous;
+    updatePair();
+  });
+  searchInput.addEventListener('input', applyFilters);
+  for (const button of filterButtons) {
+    button.addEventListener('click', () => {
+      activeFilter = button.dataset.filter || 'all';
+      for (const item of filterButtons) item.setAttribute('aria-pressed', String(item === button));
+      applyFilters();
+    });
+  }
+  updatePair();
+  applyFilters();
+}
