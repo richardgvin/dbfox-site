@@ -1,56 +1,56 @@
 {
   "schema_version": 2,
-  "version": "0.2.2",
+  "version": "0.2.3",
   "channel": "stable",
-  "release_url": "https://github.com/richardgvin/dbfox/releases/tag/v0.2.2",
+  "release_url": "https://github.com/richardgvin/dbfox/releases/tag/v0.2.3",
   "windows_signing": "unsigned",
   "assets": [
     {
       "platform": "windows",
       "arch": "x86_64",
       "kind": "msi",
-      "name": "dbfox-0.2.2-windows-x86_64.msi",
-      "url": "https://github.com/richardgvin/dbfox/releases/download/v0.2.2/dbfox-0.2.2-windows-x86_64.msi",
-      "size": 28929904,
-      "sha256": "ee8f163321dbc8f867cb67f1d14d425cf3b364473b122584f3943f23c73abf14"
+      "name": "dbfox-0.2.3-windows-x86_64.msi",
+      "url": "https://github.com/richardgvin/dbfox/releases/download/v0.2.3/dbfox-0.2.3-windows-x86_64.msi",
+      "size": 32317207,
+      "sha256": "f07a7aa664fb690609eb515ae2edffa132efde3b1cfcbdf95c8eaf794a45a9f9"
     },
     {
       "platform": "windows",
       "arch": "x86_64",
       "kind": "standalone",
-      "name": "dbfox-0.2.2-windows-x86_64-standalone.zip",
-      "url": "https://github.com/richardgvin/dbfox/releases/download/v0.2.2/dbfox-0.2.2-windows-x86_64-standalone.zip",
-      "size": 49005624,
-      "sha256": "d07b0a95432f1a159d54d47e6fd476113b5ed27c71729f6d6cd24f024226ff1e"
+      "name": "dbfox-0.2.3-windows-x86_64-standalone.zip",
+      "url": "https://github.com/richardgvin/dbfox/releases/download/v0.2.3/dbfox-0.2.3-windows-x86_64-standalone.zip",
+      "size": 54119024,
+      "sha256": "8be316cc41380754a2d9bf902614ee660989afd90fc0fca958f2d9c3848c918a"
     },
     {
       "platform": "windows",
       "arch": "x86_64",
       "kind": "mcp",
-      "name": "dbfox-0.2.2-windows-x86_64-mcp.zip",
-      "url": "https://github.com/richardgvin/dbfox/releases/download/v0.2.2/dbfox-0.2.2-windows-x86_64-mcp.zip",
-      "size": 22444610,
-      "sha256": "81ef52ed37af62e176d0e70c198aee17d77680d8c76deb6fe6c08987fe00189c"
+      "name": "dbfox-0.2.3-windows-x86_64-mcp.zip",
+      "url": "https://github.com/richardgvin/dbfox/releases/download/v0.2.3/dbfox-0.2.3-windows-x86_64-mcp.zip",
+      "size": 24179231,
+      "sha256": "1c6545988d05bae59364524ee1e2f309877f758823e762ff63da1def7fa66085"
     },
     {
       "platform": "linux",
       "arch": "amd64",
       "kind": "compose",
-      "name": "dbfox-0.2.2-compose.zip",
-      "url": "https://github.com/richardgvin/dbfox/releases/download/v0.2.2/dbfox-0.2.2-compose.zip",
-      "size": 69495,
-      "sha256": "e6c07f06d4da673392bf141f174c7370faedbc11aaa42825d8b00383235378e3"
+      "name": "dbfox-0.2.3-compose.zip",
+      "url": "https://github.com/richardgvin/dbfox/releases/download/v0.2.3/dbfox-0.2.3-compose.zip",
+      "size": 72396,
+      "sha256": "099e5724deab278954992ee68bc4c4064adf8a6b119a4552f4fb1f045185023a"
     }
   ],
   "images": {
     "server": {
-      "reference": "ghcr.io/richardgvin/dbfox-server:0.2.2",
-      "digest": "sha256:2ecde3db5cfa18b34dd38aafda7fc2d3c1e3d10c5e1e46158012125a110d95f5",
+      "reference": "ghcr.io/richardgvin/dbfox-server:0.2.3",
+      "digest": "sha256:6ececa248f328394c0bcb46f6d0f56323954fb5e03c38d7f4c86d7c045a7268c",
       "platform": "linux/amd64"
     },
     "web": {
-      "reference": "ghcr.io/richardgvin/dbfox-web:0.2.2",
-      "digest": "sha256:fa1f5b9c089ccdf97a0a55a8c0f1f80351cc4b868e68779f43e04278f3447d69",
+      "reference": "ghcr.io/richardgvin/dbfox-web:0.2.3",
+      "digest": "sha256:d6780ba7e93ae6cf0e3d65acaa55eec5bc0f17205f48a786655d9642159c2ab3",
       "platform": "linux/amd64"
     }
   }

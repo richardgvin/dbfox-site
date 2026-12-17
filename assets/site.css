@@ -135,11 +135,17 @@ th, td { padding: 12px 24px; border-bottom: 1px solid var(--rule); }
 thead th { font-weight: 500; font-size: 14px; color: var(--ink-muted); }
 tbody th { font-weight: 600; white-space: nowrap; }
 tbody th .db-icon { width: 18px; height: 18px; margin-right: 12px; vertical-align: -4px; }
-tbody td { color: var(--ok); }
+tbody td { color: var(--matrix-ok, var(--ok)); }
 tbody td.muted { color: var(--ink-muted); }
-tbody tr.is-endpoint { background: var(--accent-soft); }
+tbody tr.is-endpoint {
+  --matrix-ok: color-mix(in srgb, var(--ok) 90%, var(--ink));
+  background: var(--accent-soft);
+}
 tbody tr.is-endpoint th { color: var(--accent-hover); }
-.table-note { margin-top: 24px; max-width: 70ch; }
+td[data-level] { font-size: 14px; white-space: nowrap; }
+td[data-level="beta"], td[data-level="runtime"] { color: var(--ink); font-weight: 600; }
+.table-note { display: grid; gap: 8px; margin-top: 20px; max-width: 88ch; }
+.table-note p { margin: 0; }
 .mcp-section { display: grid; grid-template-columns: 1.1fr 1fr; gap: 96px; align-items: center; }
 .mcp-section h2 { margin-bottom: 24px; }
 .mcp-section .text-link { margin-top: 20px; }

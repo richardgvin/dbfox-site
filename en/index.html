@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DBFox — Local Multi-Database Workspace for SQL &amp; Migration</title>
-  <meta name="description" content="DBFox is a local workspace for 15 databases: inspect DDL, run safe queries, convert SQL dialects offline with lineage, and preflight migrations.">
+  <title>DBFox — SQL lineage, migration preflight and read-only MCP</title>
+  <meta name="description" content="DBFox converts SQL offline, traces column lineage and previews migration mappings. Grant read-only MCP access to selected connections.">
   <link rel="canonical" href="https://richardgvin.github.io/dbfox-site/en/">
   <link rel="sitemap" type="application/xml" title="Sitemap" href="https://richardgvin.github.io/dbfox-site/sitemap.xml">
   <link rel="alternate" hreflang="zh-CN" href="https://richardgvin.github.io/dbfox-site/">
@@ -14,14 +14,14 @@
   <meta property="og:site_name" content="DBFox">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
-  <meta property="og:title" content="DBFox — Local Multi-Database Workspace for SQL &amp; Migration">
-  <meta property="og:description" content="DBFox is a local workspace for 15 databases: inspect DDL, run safe queries, convert SQL dialects offline with lineage, and preflight migrations.">
+  <meta property="og:title" content="DBFox — SQL lineage, migration preflight and read-only MCP">
+  <meta property="og:description" content="DBFox converts SQL offline, traces column lineage and previews migration mappings. Grant read-only MCP access to selected connections.">
   <meta property="og:url" content="https://richardgvin.github.io/dbfox-site/en/">
   <meta property="og:image" content="https://richardgvin.github.io/dbfox-site/assets/workspace-en.png">
   <meta property="og:image:alt" content="The DBFox three-column workspace showing a PostgreSQL sample database in the left catalog sidebar, a join query across orders and customers on the right, and a paged result grid below.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="DBFox — Local Multi-Database Workspace for SQL &amp; Migration">
-  <meta name="twitter:description" content="DBFox is a local workspace for 15 databases: inspect DDL, run safe queries, convert SQL dialects offline with lineage, and preflight migrations.">
+  <meta name="twitter:title" content="DBFox — SQL lineage, migration preflight and read-only MCP">
+  <meta name="twitter:description" content="DBFox converts SQL offline, traces column lineage and previews migration mappings. Grant read-only MCP access to selected connections.">
   <meta name="twitter:image" content="https://richardgvin.github.io/dbfox-site/assets/workspace-en.png">
   <meta name="twitter:image:alt" content="The DBFox three-column workspace showing a PostgreSQL sample database in the left catalog sidebar, a join query across orders and customers on the right, and a paged result grid below.">
   <link rel="icon" href="/dbfox-site/assets/logo.svg" type="image/svg+xml">
@@ -37,7 +37,7 @@
       "name": "DBFox",
       "url": "https://richardgvin.github.io/dbfox-site/en/",
       "inLanguage": "en",
-      "description": "DBFox is a local workspace for 15 databases: inspect DDL, run safe queries, convert SQL dialects offline with lineage, and preflight migrations."
+      "description": "DBFox converts SQL offline, traces column lineage and previews migration mappings. Grant read-only MCP access to selected connections."
     },
     {
       "@type": "SoftwareApplication",
@@ -47,14 +47,14 @@
       "operatingSystem": "Windows x64, Linux amd64 (Docker)",
       "url": "https://richardgvin.github.io/dbfox-site/en/",
       "image": "https://richardgvin.github.io/dbfox-site/assets/workspace-en.png",
-      "description": "DBFox is a local workspace for 15 databases: inspect DDL, run safe queries, convert SQL dialects offline with lineage, and preflight migrations.",
+      "description": "DBFox converts SQL offline, traces column lineage and previews migration mappings. Grant read-only MCP access to selected connections.",
       "license": "https://opensource.org/licenses/MIT",
       "offers": {
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "USD"
       },
-      "softwareVersion": "0.2.2"
+      "softwareVersion": "0.2.3"
     },
     {
       "@type": "FAQPage",
@@ -66,7 +66,7 @@
           "name": "Do I need a cloud account to use DBFox?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. The local DBFox workspace connects directly with your credentials without cloud relays. Encrypted profiles and the local key stay in your data directory; external AI tools follow their own privacy policies."
+            "text": "No. DBFox connects directly to your database. Saved credentials are encrypted; key storage depends on your setup. External AI tools follow their own privacy policies."
           }
         },
         {
@@ -90,7 +90,7 @@
           "name": "Can an AI assistant modify or delete data through DBFox MCP?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. All 15 DBFox MCP tools are read-only—covering discovery, rolled-back read-only transactions (on PostgreSQL, MySQL, MariaDB, SQL Server, and SQLite; not Snowflake or Elasticsearch), SQL checks, and migration plans—with no write tools. Pair with read-only database roles."
+            "text": "No. DBFox MCP provides discovery, analysis and read-only query tools, but no write tools. Query support varies by engine. For example, MCP does not run SQL queries on Snowflake. Use a read-only account and check which connections your assistant can see."
           }
         },
         {
@@ -123,7 +123,7 @@
       <div class="hero-copy">
         <h1 id="hero-title">DBFox: Convert SQL.<br><span>Migrate with a plan.</span></h1>
         <div class="hero-description">
-          <p>DBFox is a local database workspace with no cloud account needed. Connect 15 engines for DDL and safe queries, convert SQL dialects offline with diffs and lineage, and run read-only migration preflight.</p>
+          <p>Trace column lineage and compare SQL dialects offline. Review migration mappings and preview imports before writing. Let AI assistants query selected connections through read-only MCP tools.</p>
           <div class="actions"><a class="button" href="#install">Get DBFox</a><a class="text-link" href="#features">See how it works</a></div>
         </div>
       </div>
@@ -206,38 +206,42 @@
         </div>
       </form>
       <div class="table-scroll" role="group" aria-labelledby="databases-title" tabindex="0">
-        <table><caption class="visually-hidden">15 databases supported by DBFox and capability matrix</caption><thead><tr><th scope="col">Database</th><th scope="col">Browse / DDL</th><th scope="col">Query execution</th><th scope="col">SQL conversion</th><th scope="col">Migration</th></tr></thead>
+        <table><caption class="visually-hidden">15 databases supported by DBFox and capability matrix</caption><thead><tr><th scope="col">Database</th><th scope="col">Browse / DDL</th><th scope="col">Query execution</th><th scope="col">SQL conversion</th><th scope="col">Migration</th><th scope="col">Validation</th></tr></thead>
           <tbody>
-            <tr data-engine="postgres" data-caps="ddl query convert migrate"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-postgres.svg" width="20" height="20" alt="">PostgreSQL</th><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td></tr>
-            <tr data-engine="mysql" data-caps="ddl query convert migrate"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-mysql.svg" width="20" height="20" alt="">MySQL</th><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td></tr>
-            <tr data-engine="mariadb" data-caps="ddl query convert migrate"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-mariadb.svg" width="20" height="20" alt="">MariaDB</th><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td></tr>
-            <tr data-engine="sql-server" data-caps="ddl query convert migrate"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-sql-server.svg" width="20" height="20" alt="">SQL Server</th><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td></tr>
-            <tr data-engine="duckdb" data-caps="ddl query convert migrate"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-duckdb.svg" width="20" height="20" alt="">DuckDB</th><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td></tr>
-            <tr data-engine="redshift" data-caps="ddl query convert migrate"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-redshift.svg" width="20" height="20" alt="">Amazon Redshift</th><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td></tr>
-            <tr data-engine="clickhouse" data-caps="ddl query convert migrate"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-clickhouse.svg" width="20" height="20" alt="">ClickHouse</th><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td></tr>
-            <tr data-engine="sqlite" data-caps="ddl query convert"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-sqlite.svg" width="20" height="20" alt="">SQLite</th><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td class="muted"><span role="img" aria-label="Not available">—</span></td></tr>
-            <tr data-engine="snowflake" data-caps="ddl query convert"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-snowflake.svg" width="20" height="20" alt="">Snowflake</th><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td class="muted"><span role="img" aria-label="Not available">—</span></td></tr>
-            <tr data-engine="oracle" data-caps="ddl query convert"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-oracle.svg" width="20" height="20" alt="">Oracle</th><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td class="muted"><span role="img" aria-label="Not available">—</span></td></tr>
-            <tr data-engine="ducklake" data-caps="ddl query"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-ducklake.svg" width="20" height="20" alt="">DuckLake</th><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td class="muted"><span role="img" aria-label="Not available">—</span></td><td class="muted"><span role="img" aria-label="Not available">—</span></td></tr>
-            <tr data-engine="db2" data-caps="ddl query"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-db2.svg" width="20" height="20" alt="">Db2</th><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td class="muted"><span role="img" aria-label="Not available">—</span></td><td class="muted"><span role="img" aria-label="Not available">—</span></td></tr>
-            <tr data-engine="elasticsearch" data-caps="native"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-elasticsearch.svg" width="20" height="20" alt="">Elasticsearch</th><td>Browse only</td><td>Read-only SQL &amp; workbench</td><td class="muted"><span role="img" aria-label="Not available">—</span></td><td class="muted"><span role="img" aria-label="Not available">—</span></td></tr>
-            <tr data-engine="mongodb" data-caps="native"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-mongodb.svg" width="20" height="20" alt="">MongoDB</th><td>Browse only</td><td>Native workbench &amp; commands</td><td class="muted"><span role="img" aria-label="Not available">—</span></td><td class="muted"><span role="img" aria-label="Not available">—</span></td></tr>
-            <tr data-engine="redis" data-caps="native"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-redis.svg" width="20" height="20" alt="">Redis</th><td>Browse only</td><td>Native workbench &amp; commands</td><td class="muted"><span role="img" aria-label="Not available">—</span></td><td class="muted"><span role="img" aria-label="Not available">—</span></td></tr>
+            <tr data-engine="postgres" data-caps="ddl query convert migrate"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-postgres.svg" width="20" height="20" alt="">PostgreSQL</th><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td data-level="tested">✓ Engine tested</td></tr>
+            <tr data-engine="mysql" data-caps="ddl query convert migrate"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-mysql.svg" width="20" height="20" alt="">MySQL</th><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td data-level="tested">✓ Engine tested</td></tr>
+            <tr data-engine="mariadb" data-caps="ddl query convert migrate"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-mariadb.svg" width="20" height="20" alt="">MariaDB</th><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td data-level="tested">✓ Engine tested</td></tr>
+            <tr data-engine="sql-server" data-caps="ddl query convert migrate"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-sql-server.svg" width="20" height="20" alt="">SQL Server</th><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td data-level="tested">✓ Engine tested</td></tr>
+            <tr data-engine="duckdb" data-caps="ddl query convert migrate"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-duckdb.svg" width="20" height="20" alt="">DuckDB</th><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td data-level="tested">✓ Engine tested</td></tr>
+            <tr data-engine="redshift" data-caps="ddl query convert"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-redshift.svg" width="20" height="20" alt="">Amazon Redshift</th><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td class="muted"><span role="img" aria-label="Not available">—</span></td><td data-level="beta">Beta · Protocol only</td></tr>
+            <tr data-engine="clickhouse" data-caps="ddl query convert migrate"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-clickhouse.svg" width="20" height="20" alt="">ClickHouse</th><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td data-level="tested">✓ Engine tested</td></tr>
+            <tr data-engine="sqlite" data-caps="ddl query convert"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-sqlite.svg" width="20" height="20" alt="">SQLite</th><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td class="muted"><span role="img" aria-label="Not available">—</span></td><td data-level="tested">✓ Engine tested</td></tr>
+            <tr data-engine="snowflake" data-caps="ddl query convert"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-snowflake.svg" width="20" height="20" alt="">Snowflake</th><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td class="muted"><span role="img" aria-label="Not available">—</span></td><td data-level="beta">Beta · Protocol only</td></tr>
+            <tr data-engine="oracle" data-caps="ddl query convert"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-oracle.svg" width="20" height="20" alt="">Oracle</th><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td class="muted"><span role="img" aria-label="Not available">—</span></td><td data-level="runtime">✓* Client required</td></tr>
+            <tr data-engine="ducklake" data-caps="ddl query"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-ducklake.svg" width="20" height="20" alt="">DuckLake</th><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td class="muted"><span role="img" aria-label="Not available">—</span></td><td class="muted"><span role="img" aria-label="Not available">—</span></td><td data-level="beta">Beta · Local files</td></tr>
+            <tr data-engine="db2" data-caps="ddl query"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-db2.svg" width="20" height="20" alt="">Db2</th><td><span role="img" aria-label="Supported">✓</span></td><td><span role="img" aria-label="Supported">✓</span></td><td class="muted"><span role="img" aria-label="Not available">—</span></td><td class="muted"><span role="img" aria-label="Not available">—</span></td><td data-level="runtime">✓* Client required</td></tr>
+            <tr data-engine="elasticsearch" data-caps="native"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-elasticsearch.svg" width="20" height="20" alt="">Elasticsearch</th><td>Browse only</td><td>Read-only SQL &amp; workbench</td><td class="muted"><span role="img" aria-label="Not available">—</span></td><td class="muted"><span role="img" aria-label="Not available">—</span></td><td data-level="tested">✓ Engine tested</td></tr>
+            <tr data-engine="mongodb" data-caps="native"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-mongodb.svg" width="20" height="20" alt="">MongoDB</th><td>Browse only</td><td>Native workbench &amp; commands</td><td class="muted"><span role="img" aria-label="Not available">—</span></td><td class="muted"><span role="img" aria-label="Not available">—</span></td><td data-level="tested">✓ Engine tested</td></tr>
+            <tr data-engine="redis" data-caps="native"><th scope="row"><img class="db-icon" src="/dbfox-site/assets/db-redis.svg" width="20" height="20" alt="">Redis</th><td>Browse only</td><td>Native workbench &amp; commands</td><td class="muted"><span role="img" aria-label="Not available">—</span></td><td class="muted"><span role="img" aria-label="Not available">—</span></td><td data-level="tested">✓ Engine tested</td></tr>
           </tbody>
         </table>
       </div>
       <p class="fine db-empty" id="db-empty" hidden>No matching database in this filter. Clear the search or switch to All (15).</p>
-      <p class="fine table-note">Note: ✓ indicates workflows implemented in DBFox. Table DDL for PostgreSQL, SQL Server, and Oracle is generated from metadata; Oracle requires Instant Client and Db2 requires the IBM ODBC driver. Redshift and Snowflake await live cloud verification; check the DBFox preflight plan for exact mappings.</p>
+      <div class="fine table-note">
+        <p>Snowflake uses a local SQL API simulator and Redshift a local PostgreSQL wire harness. Neither is verified against a live cloud account. DuckLake was tested with a local catalog and files.</p>
+        <p>* Oracle requires Oracle Instant Client. IBM Db2 requires the 64-bit IBM ODBC driver. <a class="text-link" href="https://www.oracle.com/database/technologies/instant-client/downloads.html">Oracle Instant Client</a> · <a class="text-link" href="https://www.ibm.com/support/pages/getting-started-ibm-data-server-drivers">IBM Data Server Drivers</a></p>
+        <p>A check marks an implemented feature, not every version or deployment. PostgreSQL, SQL Server and Oracle table DDL is generated from metadata. Check migration preflight for exact mappings.</p>
+      </div>
     </div></section>
 
     <section id="mcp" class="section wrap mcp-section" aria-labelledby="mcp-title">
-      <div><h2 id="mcp-title">Give AI context via DBFox MCP, keep write control</h2><p>Connect an MCP-compatible AI assistant to DBFox MCP to reuse local connections for schema inspection, read-only queries, SQL conversion, and migration plans while writes stay in the DBFox workspace.</p><a class="text-link" href="https://github.com/richardgvin/dbfox/blob/main/docs/mcp.md">Read MCP setup guide</a></div>
-      <div class="mcp-panel"><div class="panel-heading"><strong>DBFox MCP</strong><span class="badge">15 read-only tools</span></div><ul><li>Inspect schemas, metadata, and DDL<code>list_tables · get_ddl · get_table_info</code></li><li>Run read-only queries, validation, and SQL analysis<code>query · transpile_sql · analyze_sql</code></li><li>Diff schemas and draft migration plans<code>schema_diff · plan_migration</code></li></ul><p class="fine">DBFox MCP ships separately with per-connection access toggles and no write tools; pair it with a read-only database account.</p></div>
+      <div><h2 id="mcp-title">Give AI context via DBFox MCP, keep write control</h2><p>In DBFox Desktop, open Tools to select connections and copy the setup for Cursor, Claude Desktop, Claude Code, VS Code or Windsurf. Explore schemas and plan migrations without granting write tools.</p><a class="text-link" href="https://github.com/richardgvin/dbfox/blob/main/docs/mcp.md">Read MCP setup guide</a></div>
+      <div class="mcp-panel"><div class="panel-heading"><strong>DBFox MCP</strong><span class="badge">15 read-only tools</span></div><ul><li>Inspect schemas, metadata, and DDL<code>list_tables · get_ddl · get_table_info</code></li><li>Run read-only queries, validation, and SQL analysis<code>query · transpile_sql · analyze_sql</code></li><li>Diff schemas and draft migration plans<code>schema_diff · plan_migration</code></li></ul><p class="fine">MCP is built into DBFox Desktop. For command-line or headless use, install the standalone package. On supported engines, SQL query tools check the syntax tree and roll back the transaction. Use a read-only database account.</p></div>
     </section>
 
     <section id="install" class="section install-section" aria-labelledby="install-title"><div class="wrap">
       <h2 id="install-title">Get and deploy DBFox</h2><p class="install-intro">Install the DBFox Windows desktop app, run the standalone or Docker Compose bundle in a browser on Linux, or grab the DBFox MCP server.</p>
-      <p class="release-status">DBFox version 0.2.2</p><div class="download-list"><article class="download-row"><div><h3>DBFox Windows desktop installer</h3><p>Windows x64 · 27.6 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.2/dbfox-0.2.2-windows-x86_64.msi" aria-label="Get MSI — DBFox Windows desktop installer">Get MSI</a></article><article class="download-row"><div><h3>DBFox standalone server &amp; web app</h3><p>Windows x64 · 46.7 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.2/dbfox-0.2.2-windows-x86_64-standalone.zip" aria-label="Get bundle — DBFox standalone server &amp; web app">Get bundle</a></article><article class="download-row"><div><h3>DBFox standalone MCP server</h3><p>Windows x64 · 21.4 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.2/dbfox-0.2.2-windows-x86_64-mcp.zip" aria-label="Get MCP — DBFox standalone MCP server">Get MCP</a></article><article class="download-row"><div><h3>DBFox Docker Compose bundle</h3><p>Linux amd64 · 0.1 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.2/dbfox-0.2.2-compose.zip" aria-label="Get Compose — DBFox Docker Compose bundle">Get Compose</a></article></div><div class="download-links"><a href="https://github.com/richardgvin/dbfox/releases/tag/v0.2.2">Release notes</a><a href="https://github.com/richardgvin/dbfox/releases">All releases</a><a href="https://github.com/richardgvin/dbfox/blob/main/docs/installation.md">Installation help</a></div>
+      <p class="release-status">DBFox version 0.2.3</p><div class="download-list"><article class="download-row"><div><h3>DBFox Windows desktop installer</h3><p>Windows x64 · 30.8 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.3/dbfox-0.2.3-windows-x86_64.msi" aria-label="Get MSI — DBFox Windows desktop installer">Get MSI</a></article><article class="download-row"><div><h3>DBFox standalone server &amp; web app</h3><p>Windows x64 · 51.6 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.3/dbfox-0.2.3-windows-x86_64-standalone.zip" aria-label="Get bundle — DBFox standalone server &amp; web app">Get bundle</a></article><article class="download-row"><div><h3>DBFox standalone MCP server</h3><p>Windows x64 · 23.1 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.3/dbfox-0.2.3-windows-x86_64-mcp.zip" aria-label="Get MCP — DBFox standalone MCP server">Get MCP</a></article><article class="download-row"><div><h3>DBFox Docker Compose bundle</h3><p>Linux amd64 · 0.1 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.3/dbfox-0.2.3-compose.zip" aria-label="Get Compose — DBFox Docker Compose bundle">Get Compose</a></article></div><div class="download-links"><a href="https://github.com/richardgvin/dbfox/releases/tag/v0.2.3">Release notes</a><a href="https://github.com/richardgvin/dbfox/releases">All releases</a><a href="https://github.com/richardgvin/dbfox/blob/main/docs/installation.md">Installation help</a></div>
       <h3 class="start-title">Up and running with DBFox in three steps</h3>
       <ol class="start-steps">
         <li><strong>Add a connection</strong><p>Create a connection in the DBFox workspace—pick an engine or paste a URI to auto-fill host and port, starting with a read-only account.</p></li>
@@ -247,10 +251,10 @@
     </div></section>
 
     <section class="section wrap faq" aria-labelledby="faq-title"><div><h2 id="faq-title">DBFox FAQ</h2></div><div class="faq-list">
-      <details><summary>Do I need a cloud account to use DBFox?</summary><p>No. The local DBFox workspace connects directly with your credentials without cloud relays. Encrypted profiles and the local key stay in your data directory; external AI tools follow their own privacy policies.</p></details>
+      <details><summary>Do I need a cloud account to use DBFox?</summary><p>No. DBFox connects directly to your database. Saved credentials are encrypted; key storage depends on your setup. External AI tools follow their own privacy policies.</p></details>
       <details><summary>Can I run queries on all 15 databases in DBFox?</summary><p>The 12 SQL engines above run SQL and reviewed edits in the DBFox workspace; Elasticsearch handles read-only SQL and document management; MongoDB and Redis offer native workbenches. Cancelling a running query preserves committed changes.</p></details>
       <details><summary>Does DBFox migration guarantee identical results across engines?</summary><p>No. Engines differ in types and constraints, and views, foreign keys, and triggers are excluded. DBFox performs a one-shot copy rather than CDC, so review preflight warnings and test off production first.</p></details>
-      <details><summary>Can an AI assistant modify or delete data through DBFox MCP?</summary><p>No. All 15 DBFox MCP tools are read-only—covering discovery, rolled-back read-only transactions (on PostgreSQL, MySQL, MariaDB, SQL Server, and SQLite; not Snowflake or Elasticsearch), SQL checks, and migration plans—with no write tools. Pair with read-only database roles.</p></details>
+      <details><summary>Can an AI assistant modify or delete data through DBFox MCP?</summary><p>No. DBFox MCP provides discovery, analysis and read-only query tools, but no write tools. Query support varies by engine. For example, MCP does not run SQL queries on Snowflake. Use a read-only account and check which connections your assistant can see.</p></details>
       <details><summary>Does DBFox support macOS and Linux?</summary><p>The DBFox desktop installer is Windows x64 only; Linux users can run the full local DBFox workspace in a desktop browser via Docker Compose (linux/amd64). macOS and Linux desktop installers are not yet available.</p></details>
     </div></section>
   </main>

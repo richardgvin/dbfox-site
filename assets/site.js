@@ -166,10 +166,13 @@ if (dbTools) {
 
   const engines = rows.map((row) => {
     const cells = row.querySelectorAll('td');
+    const name = row.querySelector('th').textContent.trim();
+    const qualification = row.querySelector('[data-level]:not([data-level="tested"])')?.textContent.trim();
     return {
       id: row.dataset.engine,
       caps: new Set((row.dataset.caps || '').split(/\s+/).filter(Boolean)),
-      name: row.querySelector('th').textContent.trim(),
+      name,
+      displayName: qualification ? `${name} (${qualification})` : name,
       ddl: cells[0]?.textContent.trim() === '✓' ? dbTools.dataset.yes : (cells[0]?.textContent.trim() || dbTools.dataset.no),
       query: cells[1]?.textContent.trim() === '✓' ? dbTools.dataset.yes : (cells[1]?.textContent.trim() || dbTools.dataset.no),
       row,
@@ -199,7 +202,7 @@ if (dbTools) {
     }
     if (source.id === target.id) {
       pairOutput.textContent = formatTemplate(dbTools.dataset.same, {
-        source: source.name,
+        source: source.displayName,
         ddl: source.ddl,
         query: source.query,
         convert: source.caps.has('convert') ? yes : no,
@@ -211,8 +214,8 @@ if (dbTools) {
     const convert = source.caps.has('convert') && target.caps.has('convert') ? yes : no;
     const migrate = source.caps.has('migrate') && target.caps.has('migrate') ? yes : no;
     pairOutput.textContent = formatTemplate(dbTools.dataset.pair, {
-      source: source.name,
-      target: target.name,
+      source: source.displayName,
+      target: target.displayName,
       ddl,
       query,
       convert,
