@@ -155,96 +155,297 @@ for (const flow of document.querySelectorAll('.flow')) {
 
 const dbTools = document.querySelector('.db-tools');
 if (dbTools) {
+  const capabilityTable = document.getElementById('db-capability-table');
   const rows = [...document.querySelectorAll('#databases tbody tr[data-engine]')];
-  const sourceSelect = document.getElementById('db-source');
-  const targetSelect = document.getElementById('db-target');
-  const swapButton = document.getElementById('db-swap');
-  const pairOutput = document.getElementById('db-pair-output');
   const searchInput = document.getElementById('db-search');
   const filterButtons = [...dbTools.querySelectorAll('[data-filter]')];
   const emptyState = document.getElementById('db-empty');
+  const matrixPanel = document.getElementById('db-migration-matrix');
+  const matrixLegend = matrixPanel?.querySelector('.matrix-legend');
+  const matrixScroll = matrixPanel?.querySelector('.matrix-scroll');
 
   const engines = rows.map((row) => {
-    const cells = row.querySelectorAll('td');
-    const name = row.querySelector('th').textContent.trim();
-    const qualification = row.querySelector('[data-level]:not([data-level="tested"])')?.textContent.trim();
+    const header = row.querySelector('th');
+    const icon = header?.querySelector('img.db-icon');
     return {
       id: row.dataset.engine,
       caps: new Set((row.dataset.caps || '').split(/\s+/).filter(Boolean)),
-      name,
-      displayName: qualification ? `${name} (${qualification})` : name,
-      ddl: cells[0]?.textContent.trim() === '✓' ? dbTools.dataset.yes : (cells[0]?.textContent.trim() || dbTools.dataset.no),
-      query: cells[1]?.textContent.trim() === '✓' ? dbTools.dataset.yes : (cells[1]?.textContent.trim() || dbTools.dataset.no),
+      verifiedTargets: new Set((row.dataset.migrateVerified || '').split(/\s+/).filter(Boolean)),
+      name: header?.textContent.trim() || '',
+      iconSrc: icon?.getAttribute('src') || '',
       row,
     };
   });
-  const byId = new Map(engines.map((engine) => [engine.id, engine]));
-
-  function populateSelect(select, defaultId) {
-    const current = select.value || defaultId;
-    select.replaceChildren(...engines.map((engine) => new Option(engine.name, engine.id, false, engine.id === current)));
-  }
-  populateSelect(sourceSelect, 'postgres');
-  populateSelect(targetSelect, 'mysql');
 
   function formatTemplate(template, values) {
-    return template.replace(/%\{([a-z]+)\}/g, (_, key) => values[key] ?? '');
+    return (template || '').replace(/%\{([a-z]+)\}/g, (_, key) => values[key] ?? '');
   }
 
-  function updatePair() {
-    const source = byId.get(sourceSelect.value);
-    const target = byId.get(targetSelect.value);
-    if (!source || !target) return;
-    const yes = dbTools.dataset.yes;
-    const no = dbTools.dataset.no;
-    for (const engine of engines) {
-      engine.row.classList.toggle('is-endpoint', engine.id === source.id || engine.id === target.id);
-    }
-    if (source.id === target.id) {
-      pairOutput.textContent = formatTemplate(dbTools.dataset.same, {
-        source: source.displayName,
-        ddl: source.ddl,
-        query: source.query,
-        convert: source.caps.has('convert') ? yes : no,
+  function makeIcon(src, size) {
+    const image = document.createElement('img');
+    image.className = 'db-icon';
+    image.src = src;
+    image.width = size;
+    image.height = size;
+    image.alt = '';
+    return image;
+  }
+
+  function positionTip(bubble, anchor) {
+    bubble.hidden = false;
+    const rect = anchor.getBoundingClientRect();
+    const size = bubble.getBoundingClientRect();
+    const gap = 8;
+    const pad = 12;
+    let top = rect.top - size.height - gap;
+    if (top < pad) top = rect.bottom + gap;
+    let left = rect.left + (rect.width - size.width) / 2;
+    left = Math.max(pad, Math.min(window.innerWidth - size.width - pad, left));
+    bubble.style.top = `${Math.round(top)}px`;
+    bubble.style.left = `${Math.round(left)}px`;
+  }
+
+  let matrixRows = [];
+  if (matrixPanel && matrixScroll) {
+    const sqlEngines = engines.filter((engine) => !engine.caps.has('native'));
+    const matrixEngines = [
+      ...sqlEngines.filter((engine) => engine.caps.has('migrate')),
+      ...sqlEngines.filter((engine) => !engine.caps.has('migrate')),
+    ];
+    const supportedCount = matrixEngines.filter((engine) => engine.caps.has('migrate')).length;
+    const lastSupportedCol = supportedCount > 0 && supportedCount < matrixEngines.length ? supportedCount - 1 : -1;
+
+    const table = document.createElement('table');
+    table.className = 'migration-matrix';
+    const caption = document.createElement('caption');
+    caption.className = 'visually-hidden';
+    caption.textContent = matrixPanel.dataset.caption || '';
+    table.append(caption);
+
+    const thead = document.createElement('thead');
+    const headRow = document.createElement('tr');
+    const corner = document.createElement('th');
+    corner.scope = 'col';
+    corner.className = 'matrix-corner';
+    corner.textContent = matrixPanel.dataset.axis || '';
+    headRow.append(corner);
+
+    const colHeaders = [];
+    const colCells = matrixEngines.map(() => []);
+    matrixEngines.forEach((target, colIndex) => {
+      const th = document.createElement('th');
+      th.scope = 'col';
+      th.className = 'matrix-col-head';
+      if (!target.caps.has('migrate')) th.classList.add('is-unsupported-engine');
+      if (colIndex === lastSupportedCol) th.classList.add('is-group-end');
+      th.dataset.col = String(colIndex);
+      const inner = document.createElement('span');
+      inner.className = 'matrix-col-inner';
+      if (target.iconSrc) inner.append(makeIcon(target.iconSrc, 18));
+      const label = document.createElement('span');
+      label.textContent = target.name;
+      inner.append(label);
+      th.append(inner);
+      headRow.append(th);
+      colHeaders.push(th);
+    });
+    thead.append(headRow);
+    table.append(thead);
+
+    const tbody = document.createElement('tbody');
+    matrixRows = matrixEngines.map((source) => {
+      const tr = document.createElement('tr');
+      tr.dataset.matrixSource = source.id;
+      if (!source.caps.has('migrate')) tr.classList.add('is-unsupported-engine');
+
+      const th = document.createElement('th');
+      th.scope = 'row';
+      th.className = 'matrix-row-head';
+      if (source.iconSrc) th.append(makeIcon(source.iconSrc, 16));
+      th.append(document.createTextNode(source.name));
+      tr.append(th);
+
+      matrixEngines.forEach((target, colIndex) => {
+        const implemented = source.caps.has('migrate') && target.caps.has('migrate');
+        const verified = implemented && source.verifiedTargets.has(target.id);
+        const same = source.id === target.id;
+        const state = verified ? 'yes' : (implemented ? 'beta' : 'no');
+        const template = verified
+          ? (same ? matrixPanel.dataset.pairSame : matrixPanel.dataset.pairYes)
+          : (implemented
+            ? (same ? matrixPanel.dataset.pairImplSame : matrixPanel.dataset.pairImpl)
+            : matrixPanel.dataset.pairNo);
+        const pairText = formatTemplate(template, { source: source.name, target: target.name });
+        const td = document.createElement('td');
+        td.className = `matrix-cell is-${state}`;
+        if (same) td.classList.add('is-same');
+        if (colIndex === lastSupportedCol) td.classList.add('is-group-end');
+        td.dataset.col = String(colIndex);
+        td.dataset.tip = pairText;
+        const mark = document.createElement('span');
+        mark.setAttribute('role', 'img');
+        mark.setAttribute('aria-label', pairText);
+        mark.textContent = verified ? '✓' : (implemented ? '○' : '✕');
+        td.append(mark);
+        tr.append(td);
+        colCells[colIndex].push(td);
       });
-      return;
+
+      tbody.append(tr);
+      return { engine: source, row: tr };
+    });
+    table.append(tbody);
+
+    const cellTip = document.createElement('div');
+    cellTip.className = 'tip-bubble matrix-cell-tip';
+    cellTip.setAttribute('aria-hidden', 'true');
+    cellTip.hidden = true;
+    document.body.append(cellTip);
+
+    let hoveredRow = null;
+    let hoveredCol = -1;
+    let hoveredCell = null;
+    function clearHover() {
+      hoveredRow?.classList.remove('is-row-hover');
+      hoveredCell?.classList.remove('is-cell-hover');
+      if (hoveredCol >= 0) {
+        colHeaders[hoveredCol]?.classList.remove('is-col-hover');
+        for (const cell of colCells[hoveredCol]) cell.classList.remove('is-col-hover');
+      }
+      hoveredRow = null;
+      hoveredCol = -1;
+      hoveredCell = null;
+      cellTip.hidden = true;
     }
-    const ddl = source.ddl === target.ddl ? source.ddl : `${source.ddl} / ${target.ddl}`;
-    const query = source.query === target.query ? source.query : `${source.query} / ${target.query}`;
-    const convert = source.caps.has('convert') && target.caps.has('convert') ? yes : no;
-    const migrate = source.caps.has('migrate') && target.caps.has('migrate') ? yes : no;
-    pairOutput.textContent = formatTemplate(dbTools.dataset.pair, {
-      source: source.displayName,
-      target: target.displayName,
-      ddl,
-      query,
-      convert,
-      migrate,
+    table.addEventListener('mouseover', (event) => {
+      const cell = event.target.closest('td.matrix-cell');
+      if (!cell) {
+        clearHover();
+        return;
+      }
+      if (cell === hoveredCell) return;
+      clearHover();
+      hoveredCell = cell;
+      hoveredRow = cell.parentElement;
+      hoveredCol = Number(cell.dataset.col);
+      hoveredCell.classList.add('is-cell-hover');
+      hoveredRow?.classList.add('is-row-hover');
+      if (hoveredCol >= 0) {
+        colHeaders[hoveredCol]?.classList.add('is-col-hover');
+        for (const item of colCells[hoveredCol]) item.classList.add('is-col-hover');
+      }
+      if (cell.dataset.tip) {
+        cellTip.textContent = cell.dataset.tip;
+        positionTip(cellTip, cell);
+      }
+    });
+    table.addEventListener('mouseleave', clearHover);
+    window.addEventListener('scroll', clearHover, { passive: true });
+    matrixScroll.replaceChildren(table);
+  }
+
+  let openTip = null;
+  let tipCloseTimer = 0;
+  function closeTip(tip = openTip) {
+    if (!tip) return;
+    clearTimeout(tipCloseTimer);
+    tip.pinned = false;
+    tip.bubble.hidden = true;
+    tip.trigger.setAttribute('aria-expanded', 'false');
+    if (openTip === tip) openTip = null;
+  }
+  function showTip(tip, pin = false) {
+    clearTimeout(tipCloseTimer);
+    if (openTip && openTip !== tip) closeTip(openTip);
+    openTip = tip;
+    if (pin) tip.pinned = true;
+    tip.trigger.setAttribute('aria-expanded', 'true');
+    positionTip(tip.bubble, tip.trigger);
+  }
+  function scheduleCloseTip(tip) {
+    if (tip.pinned) return;
+    clearTimeout(tipCloseTimer);
+    tipCloseTimer = setTimeout(() => {
+      if (openTip === tip && !tip.pinned && !tip.host.matches(':hover') && !tip.bubble.matches(':hover') && !tip.wrap.contains(document.activeElement)) {
+        closeTip(tip);
+      }
+    }, 140);
+  }
+
+  for (const wrap of document.querySelectorAll('#databases .tip')) {
+    const trigger = wrap.querySelector('.tip-trigger');
+    const bubble = wrap.querySelector('.tip-bubble');
+    const host = wrap.closest('th, td') || wrap;
+    if (!trigger || !bubble) continue;
+    const tip = { wrap, trigger, bubble, host, pinned: false };
+    host.addEventListener('mouseenter', () => showTip(tip));
+    host.addEventListener('mouseleave', () => scheduleCloseTip(tip));
+    bubble.addEventListener('mouseenter', () => clearTimeout(tipCloseTimer));
+    bubble.addEventListener('mouseleave', () => scheduleCloseTip(tip));
+    wrap.addEventListener('focusin', () => showTip(tip));
+    wrap.addEventListener('focusout', () => {
+      setTimeout(() => {
+        if (!wrap.contains(document.activeElement)) closeTip(tip);
+      }, 0);
+    });
+    trigger.addEventListener('click', (event) => {
+      event.stopPropagation();
+      if (openTip === tip && tip.pinned) closeTip(tip);
+      else showTip(tip, true);
     });
   }
+  document.addEventListener('click', (event) => {
+    if (openTip && !openTip.wrap.contains(event.target)) closeTip(openTip);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && openTip) {
+      const trigger = openTip.trigger;
+      closeTip(openTip);
+      trigger.focus();
+    }
+  });
+  window.addEventListener('scroll', () => closeTip(), { passive: true });
+  window.addEventListener('resize', () => { if (openTip) positionTip(openTip.bubble, openTip.trigger); });
 
   let activeFilter = 'all';
   function applyFilters() {
     const query = searchInput.value.trim().toLowerCase();
+    const isMigrateMatrix = activeFilter === 'migrate' && Boolean(matrixPanel);
+    if (capabilityTable) capabilityTable.hidden = isMigrateMatrix;
+    if (matrixPanel) matrixPanel.hidden = !isMigrateMatrix;
+
     let visibleCount = 0;
-    for (const engine of engines) {
-      const matchesFilter = activeFilter === 'all' || engine.caps.has(activeFilter);
-      const matchesQuery = !query || engine.name.toLowerCase().includes(query) || engine.id.includes(query);
-      const visible = matchesFilter && matchesQuery;
-      engine.row.hidden = !visible;
-      if (visible) visibleCount += 1;
+    if (isMigrateMatrix) {
+      let lastVisibleSupported = null;
+      let hasVisibleUnsupported = false;
+      for (const entry of matrixRows) {
+        const matchesQuery = !query || entry.engine.name.toLowerCase().includes(query) || entry.engine.id.includes(query);
+        entry.row.hidden = !matchesQuery;
+        entry.row.classList.remove('is-group-end');
+        if (matchesQuery) {
+          visibleCount += 1;
+          if (entry.engine.caps.has('migrate')) lastVisibleSupported = entry.row;
+          else hasVisibleUnsupported = true;
+        }
+      }
+      if (lastVisibleSupported && hasVisibleUnsupported) {
+        lastVisibleSupported.classList.add('is-group-end');
+      }
+      if (matrixScroll) matrixScroll.hidden = visibleCount === 0;
+      if (matrixLegend) matrixLegend.hidden = visibleCount === 0;
+    } else {
+      for (const engine of engines) {
+        const matchesFilter = activeFilter === 'all' || engine.caps.has(activeFilter);
+        const matchesQuery = !query || engine.name.toLowerCase().includes(query) || engine.id.includes(query);
+        const visible = matchesFilter && matchesQuery;
+        engine.row.hidden = !visible;
+        if (visible) visibleCount += 1;
+      }
     }
     emptyState.hidden = visibleCount > 0;
   }
 
-  sourceSelect.addEventListener('change', updatePair);
-  targetSelect.addEventListener('change', updatePair);
-  swapButton.addEventListener('click', () => {
-    const previous = sourceSelect.value;
-    sourceSelect.value = targetSelect.value;
-    targetSelect.value = previous;
-    updatePair();
-  });
+  dbTools.addEventListener('submit', (event) => event.preventDefault());
   searchInput.addEventListener('input', applyFilters);
   for (const button of filterButtons) {
     button.addEventListener('click', () => {
@@ -253,6 +454,5 @@ if (dbTools) {
       applyFilters();
     });
   }
-  updatePair();
   applyFilters();
 }
