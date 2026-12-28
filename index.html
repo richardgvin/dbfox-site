@@ -54,7 +54,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "softwareVersion": "0.2.6"
+      "softwareVersion": "0.2.7"
     },
     {
       "@type": "FAQPage",
@@ -66,7 +66,7 @@
           "name": "使用 DBFox 需要注册云账号吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "无需注册。DBFox 工作台直连数据库，凭据加密保存，密钥存储取决于配置。外部 AI 另有隐私政策。"
+            "text": "无需注册。DBFox 工作台直连数据库，用 XChaCha20-Poly1305 在本地加密凭据，连接列表 API 不返回明文。诊断包排除档案、凭据和 SQL 历史。外部 AI 另有隐私政策。"
           }
         },
         {
@@ -74,7 +74,7 @@
           "name": "DBFox 支持的 15 种数据库都能执行查询吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "前 12 种 SQL 引擎均可在 DBFox 工作台执行 SQL 与编辑；Elasticsearch 支持只读 SQL 与文档管理；MongoDB 和 Redis 含原生工作台。取消查询会保留已提交更改。"
+            "text": "在 DBFox 工作台，12 种引擎可执行 SQL，MongoDB 和 Redis 支持原生命令。Elasticsearch 控制台限只读 SQL、HTTP GET 及向 _search 或 _count 发起的 POST。MCP 无 Elasticsearch 查询工具。原生工作台支持创建索引、增量 Mapping 和版本化文档 CRUD。"
           }
         },
         {
@@ -82,7 +82,7 @@
           "name": "DBFox 跨库迁移能否保证两端完全一致？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "不能保证。引擎类型与约束语义不同，视图、外键、触发器不迁移。DBFox 执行一次性复制（非 CDC），请先审预检并在测试库验证。"
+            "text": "无法保证。类型与约束因库而异，仅特定 PostgreSQL 模式保留外键。请先在测试库预检，DBFox 只做一次性复制。"
           }
         },
         {
@@ -90,7 +90,7 @@
           "name": "AI 助手会通过 DBFox MCP 修改或删除数据吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "不会。DBFox MCP 仅提供浏览、分析和只读查询工具，不提供写入工具。查询能力因引擎而异，例如 MCP 不支持在 Snowflake 上执行 SQL 查询。请使用只读账号并核对助手可见的连接。"
+            "text": "不会。MCP 不提供写入工具，查询工具拒绝 Snowflake、ClickHouse、Oracle、Db2、MongoDB、Redis 和 Elasticsearch。Redshift 未测云端。请仅授权只读账号。"
           }
         },
         {
@@ -98,7 +98,7 @@
           "name": "DBFox 支持 macOS 和 Linux 吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "DBFox 桌面端目前仅支持 Windows x64；Linux 可用 Docker Compose 包（linux/amd64）在浏览器运行本地 DBFox 工作台。暂无 macOS/Linux 桌面安装包。"
+            "text": "DBFox 桌面端仅支持 Windows x64。Linux amd64 可用 Docker Compose 在浏览器中访问本地 DBFox 工作台。暂无 macOS 或 Linux 桌面包。"
           }
         }
       ]
@@ -137,7 +137,7 @@
     <section id="features" class="section wrap" aria-labelledby="features-title">
       <div class="section-heading"><h2 id="features-title">DBFox 核心能力：跨库操作每一步都有据可依</h2><p>本地 DBFox 工作台面向开发者、DBA 与数据工程师，串联结构探索、SQL 转换与预检迁移。</p></div>
       <article class="feature">
-        <div class="feature-copy"><h3>结构浏览与安全查询，一屏协同</h3><div><p>在 DBFox 工作台目录栏管理连接、查询与库表。点表即看数据、结构或 DDL，旁开查询可用补全、诊断与血缘。</p><ul class="feature-list"><li>支持 12 种 SQL 引擎目录、编辑与 DDL，另含 MongoDB、Redis、Elasticsearch 原生界面</li><li>查询按页流式缓存，翻页与导出 CSV 不重跑 SQL</li><li>结构变更、表复制及 DELETE、无 WHERE 的 UPDATE 先预览 SQL 并确认</li></ul></div></div>
+        <div class="feature-copy"><h3>结构浏览与安全查询，一屏协同</h3><div><p>在 DBFox 工作台目录栏管理连接、查询与库表。点表即看数据、结构或 DDL，旁开查询可用补全、诊断与血缘。</p><ul class="feature-list"><li>支持 12 种 SQL 引擎目录、编辑与 DDL，另含 MongoDB、Redis、Elasticsearch 原生界面</li><li>查询按页流式缓存，翻页与导出 CSV 不重跑 SQL</li><li>结构变更、表复制、DELETE 和无 WHERE 的 UPDATE 先预览 SQL，服务端强制确认</li></ul></div></div>
         <figure class="shot detail-frame">
           <figcaption>在 DBFox 工作台选中 orders 表，一键切换数据、结构或 CREATE TABLE 定义。</figcaption>
           <a href="/dbfox-site/assets/ddl-zh-2x.png"><img src="/dbfox-site/assets/ddl-zh.png" srcset="/dbfox-site/assets/ddl-zh.png 1x, /dbfox-site/assets/ddl-zh-2x.png 2x" width="1280" height="640" loading="lazy" alt="DBFox 目录栏选中 orders 表，右侧对象标签展示 CREATE TABLE 语句与索引定义。"></a>
@@ -184,7 +184,7 @@
     </section>
 
     <section id="databases" class="section database-section" aria-labelledby="databases-title"><div class="wrap">
-      <div class="section-heading"><h2 id="databases-title">DBFox 支持的 15 种数据库与能力矩阵</h2><p>筛选 DBFox 工作台已接入的引擎，选择源库与目标库核对转换和迁移能力。</p></div>
+      <div class="section-heading"><h2 id="databases-title">DBFox 支持的 15 种数据库与能力矩阵</h2><p>在 DBFox 工作台的 15 种引擎中筛选源库和目标库，核对转换和迁移能力。</p></div>
       <form class="db-tools" aria-label="DBFox 数据库能力速查与筛选" data-yes="支持" data-no="暂不支持" data-pair="DBFox 速查：%{source} → %{target} — 浏览/DDL：%{ddl} · 查询：%{query} · SQL 转换：%{convert} · 迁移：%{migrate}" data-same="DBFox 速查：%{source} — 浏览/DDL：%{ddl} · 查询：%{query} · SQL 转换：%{convert}（换目标库查迁移）">
         <div class="db-pair">
           <div class="db-pair-controls">
@@ -200,7 +200,7 @@
           <div class="db-filter-pills" role="group" aria-label="按能力筛选">
             <button type="button" class="tool-button" data-filter="all" aria-pressed="true">全部 (15)</button>
             <button type="button" class="tool-button" data-filter="convert" aria-pressed="false">SQL 转换 (10)</button>
-            <button type="button" class="tool-button" data-filter="migrate" aria-pressed="false">跨库迁移 (7)</button>
+            <button type="button" class="tool-button" data-filter="migrate" aria-pressed="false">跨库迁移 (6)</button>
             <button type="button" class="tool-button" data-filter="native" aria-pressed="false">原生界面 (3)</button>
           </div>
         </div>
@@ -228,7 +228,7 @@
       </div>
       <p class="fine db-empty" id="db-empty" hidden>当前筛选下无匹配引擎，请清空搜索词或切回“全部 (15)”。</p>
       <div class="fine table-note">
-        <p>Snowflake 仅测 SQL API 模拟器，Redshift 仅测本地 PostgreSQL 协议，均未测云集群。DuckLake 仅测本地目录和文件。</p>
+        <p>Snowflake 仅测 fakesnow 模拟器，Redshift 仅测 PG Wire 协议，均未测云端。DuckLake 仅测本地目录和文件，首次需联网下载扩展。</p>
         <p>* Oracle 需要 Oracle Instant Client，IBM Db2 需要 64 位 IBM ODBC 驱动。 <a class="text-link" href="https://www.oracle.com/database/technologies/instant-client/downloads.html">Oracle Instant Client</a> · <a class="text-link" href="https://www.ibm.com/support/pages/getting-started-ibm-data-server-drivers">IBM Data Server Drivers</a></p>
         <p>勾号表示已实现，非全版本验证。PostgreSQL、SQL Server、Oracle 表 DDL 由元数据生成，迁移映射以预检为准。</p>
       </div>
@@ -240,8 +240,8 @@
     </section>
 
     <section id="install" class="section install-section" aria-labelledby="install-title"><div class="wrap">
-      <h2 id="install-title">获取与部署 DBFox</h2><p class="install-intro">Windows 可装 DBFox 桌面端；Linux 或浏览器可选独立运行包与 Docker Compose 包；AI 接入可选 DBFox MCP 服务包。</p>
-      <p class="release-status">DBFox 版本 0.2.6</p><div class="download-list"><article class="download-row"><div><h3>DBFox Windows 桌面安装包</h3><p>Windows x64 · 51.2 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.6/dbfox-0.2.6-windows-x86_64.msi" aria-label="获取 MSI — DBFox Windows 桌面安装包">获取 MSI</a></article><article class="download-row"><div><h3>DBFox 独立运行包（服务端 + Web）</h3><p>Windows x64 · 46.7 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.6/dbfox-0.2.6-windows-x86_64-standalone.zip" aria-label="获取独立包 — DBFox 独立运行包（服务端 + Web）">获取独立包</a></article><article class="download-row"><div><h3>DBFox MCP 独立服务包</h3><p>Windows x64 · 45.5 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.6/dbfox-0.2.6-windows-x86_64-mcp.zip" aria-label="获取 MCP 包 — DBFox MCP 独立服务包">获取 MCP 包</a></article><article class="download-row"><div><h3>DBFox Docker Compose 配置包</h3><p>Linux amd64 · 0.1 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.6/dbfox-0.2.6-compose.zip" aria-label="获取 Compose — DBFox Docker Compose 配置包">获取 Compose</a></article></div><div class="download-links"><a href="https://github.com/richardgvin/dbfox/releases/tag/v0.2.6">更新说明</a><a href="https://github.com/richardgvin/dbfox/releases">历史版本</a><a href="https://github.com/richardgvin/dbfox/blob/main/docs/installation.md">安装帮助</a></div>
+      <h2 id="install-title">获取与部署 DBFox</h2><p class="install-intro">Windows x64 提供桌面 MSI、独立运行包和 MCP 包。Linux amd64 仅提供 Docker Compose。</p>
+      <p class="release-status">DBFox 版本 0.2.7</p><div class="download-list"><article class="download-row"><div><h3>DBFox Windows 桌面安装包</h3><p>Windows x64 · 50.5 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.7/dbfox-0.2.7-windows-x86_64.msi" aria-label="获取 MSI — DBFox Windows 桌面安装包">获取 MSI</a></article><article class="download-row"><div><h3>DBFox 独立运行包（服务端 + Web）</h3><p>Windows x64 · 46.0 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.7/dbfox-0.2.7-windows-x86_64-standalone.zip" aria-label="获取独立包 — DBFox 独立运行包（服务端 + Web）">获取独立包</a></article><article class="download-row"><div><h3>DBFox MCP 独立服务包</h3><p>Windows x64 · 44.9 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.7/dbfox-0.2.7-windows-x86_64-mcp.zip" aria-label="获取 MCP 包 — DBFox MCP 独立服务包">获取 MCP 包</a></article><article class="download-row"><div><h3>DBFox Docker Compose 配置包</h3><p>Linux amd64 · 0.1 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.7/dbfox-0.2.7-compose.zip" aria-label="获取 Compose — DBFox Docker Compose 配置包">获取 Compose</a></article></div><div class="download-links"><a href="https://github.com/richardgvin/dbfox/releases/tag/v0.2.7">更新说明</a><a href="https://github.com/richardgvin/dbfox/releases">历史版本</a><a href="https://github.com/richardgvin/dbfox/blob/main/docs/installation.md">安装帮助</a></div>
       <h3 class="start-title">安装 DBFox 后，三步即可上手</h3>
       <ol class="start-steps">
         <li><strong>建立首个连接</strong><p>在 DBFox 工作台新建连接，选引擎或贴连接串自动拆解参数，建议用只读账号。</p></li>
@@ -251,11 +251,11 @@
     </div></section>
 
     <section class="section wrap faq" aria-labelledby="faq-title"><div><h2 id="faq-title">DBFox 常见问题速览</h2></div><div class="faq-list">
-      <details><summary>使用 DBFox 需要注册云账号吗？</summary><p>无需注册。DBFox 工作台直连数据库，凭据加密保存，密钥存储取决于配置。外部 AI 另有隐私政策。</p></details>
-      <details><summary>DBFox 支持的 15 种数据库都能执行查询吗？</summary><p>前 12 种 SQL 引擎均可在 DBFox 工作台执行 SQL 与编辑；Elasticsearch 支持只读 SQL 与文档管理；MongoDB 和 Redis 含原生工作台。取消查询会保留已提交更改。</p></details>
-      <details><summary>DBFox 跨库迁移能否保证两端完全一致？</summary><p>不能保证。引擎类型与约束语义不同，视图、外键、触发器不迁移。DBFox 执行一次性复制（非 CDC），请先审预检并在测试库验证。</p></details>
-      <details><summary>AI 助手会通过 DBFox MCP 修改或删除数据吗？</summary><p>不会。DBFox MCP 仅提供浏览、分析和只读查询工具，不提供写入工具。查询能力因引擎而异，例如 MCP 不支持在 Snowflake 上执行 SQL 查询。请使用只读账号并核对助手可见的连接。</p></details>
-      <details><summary>DBFox 支持 macOS 和 Linux 吗？</summary><p>DBFox 桌面端目前仅支持 Windows x64；Linux 可用 Docker Compose 包（linux/amd64）在浏览器运行本地 DBFox 工作台。暂无 macOS/Linux 桌面安装包。</p></details>
+      <details><summary>使用 DBFox 需要注册云账号吗？</summary><p>无需注册。DBFox 工作台直连数据库，用 XChaCha20-Poly1305 在本地加密凭据，连接列表 API 不返回明文。诊断包排除档案、凭据和 SQL 历史。外部 AI 另有隐私政策。</p></details>
+      <details><summary>DBFox 支持的 15 种数据库都能执行查询吗？</summary><p>在 DBFox 工作台，12 种引擎可执行 SQL，MongoDB 和 Redis 支持原生命令。Elasticsearch 控制台限只读 SQL、HTTP GET 及向 _search 或 _count 发起的 POST。MCP 无 Elasticsearch 查询工具。原生工作台支持创建索引、增量 Mapping 和版本化文档 CRUD。</p></details>
+      <details><summary>DBFox 跨库迁移能否保证两端完全一致？</summary><p>无法保证。类型与约束因库而异，仅特定 PostgreSQL 模式保留外键。请先在测试库预检，DBFox 只做一次性复制。</p></details>
+      <details><summary>AI 助手会通过 DBFox MCP 修改或删除数据吗？</summary><p>不会。MCP 不提供写入工具，查询工具拒绝 Snowflake、ClickHouse、Oracle、Db2、MongoDB、Redis 和 Elasticsearch。Redshift 未测云端。请仅授权只读账号。</p></details>
+      <details><summary>DBFox 支持 macOS 和 Linux 吗？</summary><p>DBFox 桌面端仅支持 Windows x64。Linux amd64 可用 Docker Compose 在浏览器中访问本地 DBFox 工作台。暂无 macOS 或 Linux 桌面包。</p></details>
     </div></section>
   </main>
   <dialog class="image-preview" aria-label="图片预览">

@@ -54,7 +54,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "softwareVersion": "0.2.6"
+      "softwareVersion": "0.2.7"
     },
     {
       "@type": "FAQPage",
@@ -66,7 +66,7 @@
           "name": "Do I need a cloud account to use DBFox?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. DBFox connects directly to your database. Saved credentials are encrypted; key storage depends on your setup. External AI tools follow their own privacy policies."
+            "text": "No. DBFox connects directly and encrypts credentials locally with XChaCha20-Poly1305. The connection list API never returns plaintext credentials. Diagnostics exclude profiles, credentials and SQL history. External AI tools have their own privacy policies."
           }
         },
         {
@@ -74,7 +74,7 @@
           "name": "Can I run queries on all 15 databases in DBFox?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The 12 SQL engines above run SQL and reviewed edits in the DBFox workspace; Elasticsearch handles read-only SQL and document management; MongoDB and Redis offer native workbenches. Cancelling a running query preserves committed changes."
+            "text": "Twelve engines run SQL. MongoDB and Redis accept native commands. The Elasticsearch console allows read-only SQL, HTTP GET and POST to _search or _count. MCP has no Elasticsearch query tool. The native workbench can create indices, add Mapping fields incrementally and perform versioned document CRUD."
           }
         },
         {
@@ -82,7 +82,7 @@
           "name": "Does DBFox migration guarantee identical results across engines?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Engines differ in types and constraints, and views, foreign keys, and triggers are excluded. DBFox performs a one-shot copy rather than CDC, so review preflight warnings and test off production first."
+            "text": "No. Types and constraints vary. Only specific PostgreSQL migration modes preserve foreign keys. DBFox makes a one-time copy. Check the preflight report on a test database first."
           }
         },
         {
@@ -90,7 +90,7 @@
           "name": "Can an AI assistant modify or delete data through DBFox MCP?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. DBFox MCP provides discovery, analysis and read-only query tools, but no write tools. Query support varies by engine. For example, MCP does not run SQL queries on Snowflake. Use a read-only account and check which connections your assistant can see."
+            "text": "No. MCP has no write tools. Query tools reject Snowflake, ClickHouse, Oracle, Db2, MongoDB, Redis and Elasticsearch. Redshift is unverified on live clusters. Authorize only read-only accounts."
           }
         },
         {
@@ -98,7 +98,7 @@
           "name": "Does DBFox support macOS and Linux?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The DBFox desktop installer is Windows x64 only; Linux users can run the full local DBFox workspace in a desktop browser via Docker Compose (linux/amd64). macOS and Linux desktop installers are not yet available."
+            "text": "DBFox Desktop runs on Windows x64. On Linux amd64, use Docker Compose to access DBFox in a browser. There are no macOS or Linux desktop packages."
           }
         }
       ]
@@ -137,7 +137,7 @@
     <section id="features" class="section wrap" aria-labelledby="features-title">
       <div class="section-heading"><h2 id="features-title">DBFox workflows: clear cross-database work at every step</h2><p>Built for developers, DBAs, and data engineers, the local DBFox workspace connects schema exploration, SQL dialect conversion, and reviewed migrations.</p></div>
       <article class="feature">
-        <div class="feature-copy"><h3>Schemas and safe queries, side by side</h3><div><p>Manage connections, saved queries, and objects in the DBFox catalog sidebar. Open any table to inspect data, structure, or DDL beside a query tab with completion, syntax checks, and lineage.</p><ul class="feature-list"><li>Catalog browsing, reviewed row/schema edits, and DDL across 12 SQL engines, plus native MongoDB, Redis, and Elasticsearch views</li><li>Single queries stream page by page; paging and CSV export reuse cached results without re-running SQL</li><li>Schema edits, table copies, DELETE, and UPDATE without WHERE preview SQL first with server-enforced confirmation</li></ul></div></div>
+        <div class="feature-copy"><h3>Schemas and safe queries, side by side</h3><div><p>Manage connections, saved queries, and objects in the DBFox catalog sidebar. Open any table to inspect data, structure, or DDL beside a query tab with completion, syntax checks, and lineage.</p><ul class="feature-list"><li>Catalog browsing, reviewed row/schema edits, and DDL across 12 SQL engines, plus native MongoDB, Redis, and Elasticsearch views</li><li>Single queries stream page by page; paging and CSV export reuse cached results without re-running SQL</li><li>Preview SQL for schema edits, table copies, DELETE and UPDATE without WHERE, with server-enforced confirmation</li></ul></div></div>
         <figure class="shot detail-frame">
           <figcaption>Select orders in the DBFox catalog to switch between Data, Structure, and CREATE TABLE DDL in one place.</figcaption>
           <a href="/dbfox-site/assets/ddl-en-2x.png"><img src="/dbfox-site/assets/ddl-en.png" srcset="/dbfox-site/assets/ddl-en.png 1x, /dbfox-site/assets/ddl-en-2x.png 2x" width="1280" height="640" loading="lazy" alt="The orders table selected in the DBFox catalog sidebar, showing its CREATE TABLE DDL and indexes."></a>
@@ -200,7 +200,7 @@
           <div class="db-filter-pills" role="group" aria-label="Filter by capability">
             <button type="button" class="tool-button" data-filter="all" aria-pressed="true">All (15)</button>
             <button type="button" class="tool-button" data-filter="convert" aria-pressed="false">SQL conversion (10)</button>
-            <button type="button" class="tool-button" data-filter="migrate" aria-pressed="false">Migration (7)</button>
+            <button type="button" class="tool-button" data-filter="migrate" aria-pressed="false">Migration (6)</button>
             <button type="button" class="tool-button" data-filter="native" aria-pressed="false">Native workbench (3)</button>
           </div>
         </div>
@@ -228,7 +228,7 @@
       </div>
       <p class="fine db-empty" id="db-empty" hidden>No matching database in this filter. Clear the search or switch to All (15).</p>
       <div class="fine table-note">
-        <p>Snowflake uses a local SQL API simulator and Redshift a local PostgreSQL wire harness. Neither is verified against a live cloud account. DuckLake was tested with a local catalog and files.</p>
+        <p>Snowflake uses the fakesnow simulator and Redshift a local PG Wire harness. Neither has been tested on a live cloud account. DuckLake was tested only with a local catalog and files. First use downloads its extension over HTTPS.</p>
         <p>* Oracle requires Oracle Instant Client. IBM Db2 requires the 64-bit IBM ODBC driver. <a class="text-link" href="https://www.oracle.com/database/technologies/instant-client/downloads.html">Oracle Instant Client</a> · <a class="text-link" href="https://www.ibm.com/support/pages/getting-started-ibm-data-server-drivers">IBM Data Server Drivers</a></p>
         <p>A check marks an implemented feature, not every version or deployment. PostgreSQL, SQL Server and Oracle table DDL is generated from metadata. Check migration preflight for exact mappings.</p>
       </div>
@@ -240,8 +240,8 @@
     </section>
 
     <section id="install" class="section install-section" aria-labelledby="install-title"><div class="wrap">
-      <h2 id="install-title">Get and deploy DBFox</h2><p class="install-intro">Install the DBFox Windows desktop app, run the standalone or Docker Compose bundle in a browser on Linux, or grab the DBFox MCP server.</p>
-      <p class="release-status">DBFox version 0.2.6</p><div class="download-list"><article class="download-row"><div><h3>DBFox Windows desktop installer</h3><p>Windows x64 · 51.2 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.6/dbfox-0.2.6-windows-x86_64.msi" aria-label="Get MSI — DBFox Windows desktop installer">Get MSI</a></article><article class="download-row"><div><h3>DBFox standalone server &amp; web app</h3><p>Windows x64 · 46.7 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.6/dbfox-0.2.6-windows-x86_64-standalone.zip" aria-label="Get bundle — DBFox standalone server &amp; web app">Get bundle</a></article><article class="download-row"><div><h3>DBFox standalone MCP server</h3><p>Windows x64 · 45.5 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.6/dbfox-0.2.6-windows-x86_64-mcp.zip" aria-label="Get MCP — DBFox standalone MCP server">Get MCP</a></article><article class="download-row"><div><h3>DBFox Docker Compose bundle</h3><p>Linux amd64 · 0.1 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.6/dbfox-0.2.6-compose.zip" aria-label="Get Compose — DBFox Docker Compose bundle">Get Compose</a></article></div><div class="download-links"><a href="https://github.com/richardgvin/dbfox/releases/tag/v0.2.6">Release notes</a><a href="https://github.com/richardgvin/dbfox/releases">All releases</a><a href="https://github.com/richardgvin/dbfox/blob/main/docs/installation.md">Installation help</a></div>
+      <h2 id="install-title">Get and deploy DBFox</h2><p class="install-intro">Windows x64 offers a desktop MSI, a standalone server and web package, and an MCP package. Linux amd64 uses Docker Compose only.</p>
+      <p class="release-status">DBFox version 0.2.7</p><div class="download-list"><article class="download-row"><div><h3>DBFox Windows desktop installer</h3><p>Windows x64 · 50.5 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.7/dbfox-0.2.7-windows-x86_64.msi" aria-label="Get MSI — DBFox Windows desktop installer">Get MSI</a></article><article class="download-row"><div><h3>DBFox standalone server &amp; web app</h3><p>Windows x64 · 46.0 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.7/dbfox-0.2.7-windows-x86_64-standalone.zip" aria-label="Get bundle — DBFox standalone server &amp; web app">Get bundle</a></article><article class="download-row"><div><h3>DBFox standalone MCP server</h3><p>Windows x64 · 44.9 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.7/dbfox-0.2.7-windows-x86_64-mcp.zip" aria-label="Get MCP — DBFox standalone MCP server">Get MCP</a></article><article class="download-row"><div><h3>DBFox Docker Compose bundle</h3><p>Linux amd64 · 0.1 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.7/dbfox-0.2.7-compose.zip" aria-label="Get Compose — DBFox Docker Compose bundle">Get Compose</a></article></div><div class="download-links"><a href="https://github.com/richardgvin/dbfox/releases/tag/v0.2.7">Release notes</a><a href="https://github.com/richardgvin/dbfox/releases">All releases</a><a href="https://github.com/richardgvin/dbfox/blob/main/docs/installation.md">Installation help</a></div>
       <h3 class="start-title">Up and running with DBFox in three steps</h3>
       <ol class="start-steps">
         <li><strong>Add a connection</strong><p>Create a connection in the DBFox workspace—pick an engine or paste a URI to auto-fill host and port, starting with a read-only account.</p></li>
@@ -251,11 +251,11 @@
     </div></section>
 
     <section class="section wrap faq" aria-labelledby="faq-title"><div><h2 id="faq-title">DBFox FAQ</h2></div><div class="faq-list">
-      <details><summary>Do I need a cloud account to use DBFox?</summary><p>No. DBFox connects directly to your database. Saved credentials are encrypted; key storage depends on your setup. External AI tools follow their own privacy policies.</p></details>
-      <details><summary>Can I run queries on all 15 databases in DBFox?</summary><p>The 12 SQL engines above run SQL and reviewed edits in the DBFox workspace; Elasticsearch handles read-only SQL and document management; MongoDB and Redis offer native workbenches. Cancelling a running query preserves committed changes.</p></details>
-      <details><summary>Does DBFox migration guarantee identical results across engines?</summary><p>No. Engines differ in types and constraints, and views, foreign keys, and triggers are excluded. DBFox performs a one-shot copy rather than CDC, so review preflight warnings and test off production first.</p></details>
-      <details><summary>Can an AI assistant modify or delete data through DBFox MCP?</summary><p>No. DBFox MCP provides discovery, analysis and read-only query tools, but no write tools. Query support varies by engine. For example, MCP does not run SQL queries on Snowflake. Use a read-only account and check which connections your assistant can see.</p></details>
-      <details><summary>Does DBFox support macOS and Linux?</summary><p>The DBFox desktop installer is Windows x64 only; Linux users can run the full local DBFox workspace in a desktop browser via Docker Compose (linux/amd64). macOS and Linux desktop installers are not yet available.</p></details>
+      <details><summary>Do I need a cloud account to use DBFox?</summary><p>No. DBFox connects directly and encrypts credentials locally with XChaCha20-Poly1305. The connection list API never returns plaintext credentials. Diagnostics exclude profiles, credentials and SQL history. External AI tools have their own privacy policies.</p></details>
+      <details><summary>Can I run queries on all 15 databases in DBFox?</summary><p>Twelve engines run SQL. MongoDB and Redis accept native commands. The Elasticsearch console allows read-only SQL, HTTP GET and POST to _search or _count. MCP has no Elasticsearch query tool. The native workbench can create indices, add Mapping fields incrementally and perform versioned document CRUD.</p></details>
+      <details><summary>Does DBFox migration guarantee identical results across engines?</summary><p>No. Types and constraints vary. Only specific PostgreSQL migration modes preserve foreign keys. DBFox makes a one-time copy. Check the preflight report on a test database first.</p></details>
+      <details><summary>Can an AI assistant modify or delete data through DBFox MCP?</summary><p>No. MCP has no write tools. Query tools reject Snowflake, ClickHouse, Oracle, Db2, MongoDB, Redis and Elasticsearch. Redshift is unverified on live clusters. Authorize only read-only accounts.</p></details>
+      <details><summary>Does DBFox support macOS and Linux?</summary><p>DBFox Desktop runs on Windows x64. On Linux amd64, use Docker Compose to access DBFox in a browser. There are no macOS or Linux desktop packages.</p></details>
     </div></section>
   </main>
   <dialog class="image-preview" aria-label="Image preview">
