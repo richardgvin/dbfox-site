@@ -266,8 +266,11 @@ if (dbTools) {
       tr.append(th);
 
       matrixEngines.forEach((target, colIndex) => {
-        const implemented = source.caps.has('migrate') && target.caps.has('migrate');
-        const verified = implemented && source.verifiedTargets.has(target.id);
+        const verified = source.verifiedTargets.has(target.id);
+        // Only the original SQL routes involving Redshift await live verification.
+        const implemented = verified || (source.caps.has('migrate') && target.caps.has('migrate')
+          && [source.id, target.id].includes('redshift')
+          && ![source.id, target.id].some(id => id === 'oracle' || id === 'db2'));
         const same = source.id === target.id;
         const state = verified ? 'yes' : (implemented ? 'beta' : 'no');
         const template = verified

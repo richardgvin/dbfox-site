@@ -8,6 +8,8 @@
   --paper: #eceae4;
   --surface: #f7f6f2;
   --raised: #ffffff;
+  --tooltip-bg: #1f1e1b;
+  --tooltip-ink: #ffffff;
   --ink: #1f1e1b;
   --ink-muted: #5e5c56;
   --ink-faint: #65635d;
@@ -62,6 +64,8 @@
   --paper: #131210;
   --surface: #191714;
   --raised: #1f1d19;
+  --tooltip-bg: #322e27;
+  --tooltip-ink: #ebe6dc;
   --ink: #ebe6dc;
   --ink-muted: #b5ae9f;
   --ink-faint: #9a9385;
@@ -106,6 +110,8 @@
   --paper: #e5ebe7;
   --surface: #f0f4f1;
   --raised: #fafbf9;
+  --tooltip-bg: #16241e;
+  --tooltip-ink: #fafbf9;
   --ink: #16241e;
   --ink-muted: #495b52;
   --ink-faint: #5c6a63;
@@ -149,6 +155,8 @@
   --paper: #0d1210;
   --surface: #141c18;
   --raised: #18211d;
+  --tooltip-bg: #26352f;
+  --tooltip-ink: #e4ede8;
   --ink: #e4ede8;
   --ink-muted: #a7bab1;
   --ink-faint: #8fa098;
