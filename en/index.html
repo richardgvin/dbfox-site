@@ -54,7 +54,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "softwareVersion": "0.2.8"
+      "softwareVersion": "0.2.9"
     },
     {
       "@type": "FAQPage",
@@ -135,7 +135,7 @@
     </section>
 
     <section id="features" class="section wrap" aria-labelledby="features-title">
-      <div class="section-heading"><h2 id="features-title">DBFox workflows: clear cross-database work at every step</h2><p>Built for developers, DBAs, and data engineers, the local DBFox workspace connects schema exploration, SQL dialect conversion, and reviewed migrations.</p></div>
+      <div class="section-heading"><h2 id="features-title">DBFox workflows: clear cross-database work at every step</h2><p>Built for developers, DBAs, and data engineers, the local DBFox workspace connects schema exploration, SQL dialect conversion, and reviewed migrations. DBFox 0.2.9 adds a compact Windows desktop title bar, full-height object and saved-query panes, clearer table actions, and composable read-only MongoDB aggregation with Collation, Hint and allowDiskUse.</p></div>
       <article class="feature">
         <div class="feature-copy"><h3>Schemas and safe queries, side by side</h3><div><p>Manage connections, saved queries, and objects in the DBFox catalog sidebar. Open any table to inspect data, structure, or DDL beside a query tab with completion, syntax checks, and lineage.</p><ul class="feature-list"><li>Catalog browsing, reviewed row/schema edits, and DDL across 12 SQL engines, plus native MongoDB, Redis, and Elasticsearch views</li><li>Single queries stream page by page; paging and CSV export reuse cached results without re-running SQL</li><li>Preview SQL for schema edits, table copies, DELETE and UPDATE without WHERE, with server-enforced confirmation</li></ul></div></div>
         <figure class="shot detail-frame">
@@ -226,7 +226,7 @@
         </p>
         <div class="table-scroll matrix-scroll" role="group" aria-label="DBFox pairwise SQL migration support matrix across 12 SQL engines (source row to target column)" tabindex="0"></div>
       </div>
-      <p class="fine" data-document-migration="postgres mysql sqlite">Verified document migration: PostgreSQL, MySQL and SQLite single tables → MongoDB collections. This is separate from the standard SQL migration matrix; reverse and multi-table migration are not supported by this mode.</p>
+      <p class="fine" data-document-migration="postgres mysql sqlite">Released in v0.2.8: PostgreSQL, MySQL and SQLite single tables → MongoDB collections. One-way only, separate from standard SQL migration.</p>
       <p class="fine db-empty" id="db-empty" hidden>No matching database in this filter. Clear the search or switch to All (15).</p>
     </div></section>
 
@@ -237,7 +237,7 @@
 
     <section id="install" class="section install-section" aria-labelledby="install-title"><div class="wrap">
       <h2 id="install-title">Get and deploy DBFox</h2><p class="install-intro">Windows x64 offers a desktop MSI, a standalone server and web package, and an MCP package. Linux amd64 uses Docker Compose only.</p>
-      <p class="release-status">DBFox version 0.2.8</p><div class="download-list"><article class="download-row"><div><h3>DBFox Windows desktop installer</h3><p>Windows x64 · 51.0 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.8/dbfox-0.2.8-windows-x86_64.msi" aria-label="Get MSI — DBFox Windows desktop installer">Get MSI</a></article><article class="download-row"><div><h3>DBFox standalone server &amp; web app</h3><p>Windows x64 · 46.5 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.8/dbfox-0.2.8-windows-x86_64-standalone.zip" aria-label="Get bundle — DBFox standalone server &amp; web app">Get bundle</a></article><article class="download-row"><div><h3>DBFox standalone MCP server</h3><p>Windows x64 · 45.3 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.8/dbfox-0.2.8-windows-x86_64-mcp.zip" aria-label="Get MCP — DBFox standalone MCP server">Get MCP</a></article><article class="download-row"><div><h3>DBFox Docker Compose bundle</h3><p>Linux amd64 · 0.1 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.8/dbfox-0.2.8-compose.zip" aria-label="Get Compose — DBFox Docker Compose bundle">Get Compose</a></article></div><div class="download-links"><a href="https://github.com/richardgvin/dbfox/releases/tag/v0.2.8">Release notes</a><a href="https://github.com/richardgvin/dbfox/releases">All releases</a><a href="https://github.com/richardgvin/dbfox/blob/main/docs/installation.md">Installation help</a></div>
+      <p class="release-status">DBFox version 0.2.9</p><div class="download-list"><article class="download-row"><div><h3>DBFox Windows desktop installer</h3><p>Windows x64 · 51.2 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.9/dbfox-0.2.9-windows-x86_64.msi" aria-label="Get MSI — DBFox Windows desktop installer">Get MSI</a></article><article class="download-row"><div><h3>DBFox standalone server &amp; web app</h3><p>Windows x64 · 46.6 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.9/dbfox-0.2.9-windows-x86_64-standalone.zip" aria-label="Get bundle — DBFox standalone server &amp; web app">Get bundle</a></article><article class="download-row"><div><h3>DBFox standalone MCP server</h3><p>Windows x64 · 45.4 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.9/dbfox-0.2.9-windows-x86_64-mcp.zip" aria-label="Get MCP — DBFox standalone MCP server">Get MCP</a></article><article class="download-row"><div><h3>DBFox Docker Compose bundle</h3><p>Linux amd64 · 0.1 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.9/dbfox-0.2.9-compose.zip" aria-label="Get Compose — DBFox Docker Compose bundle">Get Compose</a></article></div><div class="download-links"><a href="https://github.com/richardgvin/dbfox/releases/tag/v0.2.9">Release notes</a><a href="https://github.com/richardgvin/dbfox/releases">All releases</a><a href="https://github.com/richardgvin/dbfox/blob/main/docs/installation.md">Installation help</a></div>
       <h3 class="start-title">Up and running with DBFox in three steps</h3>
       <ol class="start-steps">
         <li><strong>Add a connection</strong><p>Create a connection in the DBFox workspace—pick an engine or paste a URI to auto-fill host and port, starting with a read-only account.</p></li>

@@ -54,7 +54,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "softwareVersion": "0.2.8"
+      "softwareVersion": "0.2.9"
     },
     {
       "@type": "FAQPage",
@@ -135,7 +135,7 @@
     </section>
 
     <section id="features" class="section wrap" aria-labelledby="features-title">
-      <div class="section-heading"><h2 id="features-title">DBFox 核心能力：跨库操作每一步都有据可依</h2><p>本地 DBFox 工作台面向开发者、DBA 与数据工程师，串联结构探索、SQL 转换与预检迁移。</p></div>
+      <div class="section-heading"><h2 id="features-title">DBFox 核心能力：跨库操作每一步都有据可依</h2><p>DBFox 0.2.9：Windows 标题栏、对象/已保存查询切换、表操作、MongoDB 只读聚合（Collation、Hint、allowDiskUse）。</p></div>
       <article class="feature">
         <div class="feature-copy"><h3>结构浏览与安全查询，一屏协同</h3><div><p>在 DBFox 工作台目录栏管理连接、查询与库表。点表即看数据、结构或 DDL，旁开查询可用补全、诊断与血缘。</p><ul class="feature-list"><li>支持 12 种 SQL 引擎目录、编辑与 DDL，另含 MongoDB、Redis、Elasticsearch 原生界面</li><li>查询按页流式缓存，翻页与导出 CSV 不重跑 SQL</li><li>结构变更、表复制、DELETE 和无 WHERE 的 UPDATE 先预览 SQL，服务端强制确认</li></ul></div></div>
         <figure class="shot detail-frame">
@@ -226,7 +226,7 @@
         </p>
         <div class="table-scroll matrix-scroll" role="group" aria-label="DBFox 12 种 SQL 引擎跨库迁移两两对比矩阵（行为源库，列为目标库）" tabindex="0"></div>
       </div>
-      <p class="fine" data-document-migration="postgres mysql sqlite">实测：PostgreSQL/MySQL/SQLite → MongoDB（单表，单向）。</p>
+      <p class="fine" data-document-migration="postgres mysql sqlite">v0.2.8 已发布：PostgreSQL/MySQL/SQLite → MongoDB（单表，单向）。</p>
       <p class="fine db-empty" id="db-empty" hidden>当前筛选下无匹配引擎，请清空搜索词或切回“全部 (15)”。</p>
     </div></section>
 
@@ -237,7 +237,7 @@
 
     <section id="install" class="section install-section" aria-labelledby="install-title"><div class="wrap">
       <h2 id="install-title">获取与部署 DBFox</h2><p class="install-intro">Windows x64 提供桌面 MSI、独立运行包和 MCP 包。Linux amd64 仅提供 Docker Compose。</p>
-      <p class="release-status">DBFox 版本 0.2.8</p><div class="download-list"><article class="download-row"><div><h3>DBFox Windows 桌面安装包</h3><p>Windows x64 · 51.0 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.8/dbfox-0.2.8-windows-x86_64.msi" aria-label="获取 MSI — DBFox Windows 桌面安装包">获取 MSI</a></article><article class="download-row"><div><h3>DBFox 独立运行包（服务端 + Web）</h3><p>Windows x64 · 46.5 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.8/dbfox-0.2.8-windows-x86_64-standalone.zip" aria-label="获取独立包 — DBFox 独立运行包（服务端 + Web）">获取独立包</a></article><article class="download-row"><div><h3>DBFox MCP 独立服务包</h3><p>Windows x64 · 45.3 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.8/dbfox-0.2.8-windows-x86_64-mcp.zip" aria-label="获取 MCP 包 — DBFox MCP 独立服务包">获取 MCP 包</a></article><article class="download-row"><div><h3>DBFox Docker Compose 配置包</h3><p>Linux amd64 · 0.1 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.8/dbfox-0.2.8-compose.zip" aria-label="获取 Compose — DBFox Docker Compose 配置包">获取 Compose</a></article></div><div class="download-links"><a href="https://github.com/richardgvin/dbfox/releases/tag/v0.2.8">更新说明</a><a href="https://github.com/richardgvin/dbfox/releases">历史版本</a><a href="https://github.com/richardgvin/dbfox/blob/main/docs/installation.md">安装帮助</a></div>
+      <p class="release-status">DBFox 版本 0.2.9</p><div class="download-list"><article class="download-row"><div><h3>DBFox Windows 桌面安装包</h3><p>Windows x64 · 51.2 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.9/dbfox-0.2.9-windows-x86_64.msi" aria-label="获取 MSI — DBFox Windows 桌面安装包">获取 MSI</a></article><article class="download-row"><div><h3>DBFox 独立运行包（服务端 + Web）</h3><p>Windows x64 · 46.6 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.9/dbfox-0.2.9-windows-x86_64-standalone.zip" aria-label="获取独立包 — DBFox 独立运行包（服务端 + Web）">获取独立包</a></article><article class="download-row"><div><h3>DBFox MCP 独立服务包</h3><p>Windows x64 · 45.4 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.9/dbfox-0.2.9-windows-x86_64-mcp.zip" aria-label="获取 MCP 包 — DBFox MCP 独立服务包">获取 MCP 包</a></article><article class="download-row"><div><h3>DBFox Docker Compose 配置包</h3><p>Linux amd64 · 0.1 MiB</p></div><a class="button small" href="https://github.com/richardgvin/dbfox/releases/download/v0.2.9/dbfox-0.2.9-compose.zip" aria-label="获取 Compose — DBFox Docker Compose 配置包">获取 Compose</a></article></div><div class="download-links"><a href="https://github.com/richardgvin/dbfox/releases/tag/v0.2.9">更新说明</a><a href="https://github.com/richardgvin/dbfox/releases">历史版本</a><a href="https://github.com/richardgvin/dbfox/blob/main/docs/installation.md">安装帮助</a></div>
       <h3 class="start-title">安装 DBFox 后，三步即可上手</h3>
       <ol class="start-steps">
         <li><strong>建立首个连接</strong><p>在 DBFox 工作台新建连接，选引擎或贴连接串自动拆解参数，建议用只读账号。</p></li>
